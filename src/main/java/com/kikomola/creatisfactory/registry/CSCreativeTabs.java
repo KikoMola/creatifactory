@@ -18,10 +18,13 @@ public final class CSCreativeTabs {
                     .title(Component.translatable("itemGroup." + Creatisfactory.ID + ".main"))
                     .withTabsBefore(ResourceKeyHolder.CREATE_PALETTES)
                     .icon(CSCreativeTabs::icon)
-                    // El contenido lo añade Registrate: todo lo registrado tras setCreativeTab(MAIN) va a esta pestaña.
+                    // El contenido lo añade Registrate (defaultCreativeTab más abajo). Si además se rellenara
+                    // aquí con displayItems, los items saldrían dos veces en la búsqueda y el juego crashea.
                     .build());
 
     static {
+        // Registrate mete por defecto todo en la pestaña de búsqueda; se redirige a la nuestra.
+        Creatisfactory.REGISTRATE.defaultCreativeTab(MAIN.getKey());
         Creatisfactory.REGISTRATE.setCreativeTab(MAIN);
         Creatisfactory.REGISTRATE.addRawLang("itemGroup." + Creatisfactory.ID + ".main", "Create: Creatisfactory");
     }

@@ -7,7 +7,6 @@ import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.kikomola.creatisfactory.registry.CSCreativeTabs;
 import com.kikomola.creatisfactory.registry.CSItems;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
@@ -17,6 +16,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
@@ -25,6 +26,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+
+import java.util.List;
 
 /**
  * Pruebas automáticas: {@code ./gradlew runGameTestServer}.
@@ -42,15 +45,19 @@ public class CSGameTests {
     }
 
     /**
-     * Los items del mod van a nuestra pestaña. Registrate la rellena solo en el cliente,
-     * así que aquí se comprueba la asignación, no el contenido construido.
+     * Construye las pestañas de creativo igual que al abrir el inventario: no debe lanzar excepciones
+     * (items duplicados) y nuestra pestaña debe tener los items del mod, una sola vez.
      */
     @GameTest(template = FLOOR)
-    public static void itemsAssignedToCreativeTab(GameTestHelper helper) {
-        helper.assertTrue(CreateRegistrate.isInCreativeTab(CSBlocks.BELT_COUNTER, CSCreativeTabs.MAIN),
-                "El Contador de cinta no está asignado a la pestaña");
-        helper.assertTrue(CreateRegistrate.isInCreativeTab(CSItems.BALL_BEARING, CSCreativeTabs.MAIN),
-                "El Rodamiento de bolas no está asignado a la pestaña");
+    public static void creativeTabBuilds(GameTestHelper helper) {
+        CreativeModeTabs.tryRebuildTabContents(FeatureFlags.DEFAULT_FLAGS, true, helper.getLevel().registryAccess());
+        var items = CSCreativeTabs.MAIN.get().getDisplayItems();
+        helper.assertTrue(CSCreativeTabs.MAIN.get().shouldDisplay(), "La pestaña está vacía y no se mostraría");
+        for (ItemStack expected : List.of(CSBlocks.BELT_COUNTER.asStack(), CSItems.BALL_BEARING.asStack(),
+                CSItems.UNPOLISHED_BALL_BEARING.asStack())) {
+            long count = items.stream().filter(s -> ItemStack.isSameItem(s, expected)).count();
+            helper.assertTrue(count == 1, expected.getItem() + " aparece " + count + " veces en la pestaña");
+        }
         helper.succeed();
     }
 
