@@ -11,6 +11,8 @@ import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -58,6 +60,26 @@ public class CSGameTests {
             long count = items.stream().filter(s -> ItemStack.isSameItem(s, expected)).count();
             helper.assertTrue(count == 1, expected.getItem() + " aparece " + count + " veces en la pestaña");
         }
+        helper.succeed();
+    }
+
+    /** La barra compacta del máximo: fila 0 de 1 en 1 hasta 100, fila 1 de 10 en 10 hasta 1000. */
+    @GameTest(template = FLOOR)
+    public static void beltCounterMaxRateBoard(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(4, 2, 2);
+        helper.setBlock(pos, CSBlocks.BELT_COUNTER.getDefaultState());
+        BeltCounterBlockEntity counter = helper.getBlockEntity(pos);
+        var behaviour = counter.getBehaviour(ScrollValueBehaviour.TYPE);
+
+        behaviour.setValue(50);
+        helper.assertTrue(behaviour.getValueSettings().equals(new ValueSettingsBehaviour.ValueSettings(0, 50)), "50 -> fila 0");
+        behaviour.setValue(240);
+        helper.assertTrue(behaviour.getValueSettings().equals(new ValueSettingsBehaviour.ValueSettings(1, 24)), "240 -> fila 1");
+
+        behaviour.setValueSettings(null, new ValueSettingsBehaviour.ValueSettings(1, 100), false);
+        helper.assertTrue(counter.getMaxRate() == 1000, "fila 1, posición 100 -> " + counter.getMaxRate());
+        behaviour.setValueSettings(null, new ValueSettingsBehaviour.ValueSettings(0, 0), false);
+        helper.assertTrue(counter.getMaxRate() == 1, "fila 0, posición 0 -> " + counter.getMaxRate());
         helper.succeed();
     }
 

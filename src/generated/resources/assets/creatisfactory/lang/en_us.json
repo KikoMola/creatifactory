@@ -10,6 +10,8 @@
   "creatisfactory.belt_counter.goggles.title": "Belt Counter:",
   "creatisfactory.belt_counter.goggles.total": "Flow: %s items/min",
   "creatisfactory.belt_counter.max_rate": "Flow for full signal (items/min)",
+  "creatisfactory.belt_counter.max_rate.coarse": "Up to 1000",
+  "creatisfactory.belt_counter.max_rate.fine": "Up to 100",
   "creatisfactory.display_source.belt_counter": "Belt Flow",
   "item.creatisfactory.ball_bearing": "Ball Bearing",
   "item.creatisfactory.ball_bearing.tooltip.summary": "Basic part of _sensors_ and the Astrolabe. Made by _pressing_ an iron nugget and _sanding_ the result.",

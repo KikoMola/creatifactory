@@ -23,6 +23,8 @@ public final class CSLang {
                 "Sends the flow to displays and _Display Boards_.");
 
         r.addRawLang("creatisfactory.belt_counter.max_rate", "Flow for full signal (items/min)");
+        r.addRawLang("creatisfactory.belt_counter.max_rate.fine", "Up to 100");
+        r.addRawLang("creatisfactory.belt_counter.max_rate.coarse", "Up to 1000");
         r.addRawLang("creatisfactory.belt_counter.goggles.title", "Belt Counter:");
         r.addRawLang("creatisfactory.belt_counter.goggles.total", "Flow: %s items/min");
         r.addRawLang("creatisfactory.belt_counter.goggles.empty", "Nothing is passing");

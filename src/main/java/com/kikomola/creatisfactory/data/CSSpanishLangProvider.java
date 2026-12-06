@@ -32,6 +32,8 @@ public class CSSpanishLangProvider extends LanguageProvider {
                 "Envía el caudal a pantallas y _Display Boards_.");
 
         add("creatisfactory.belt_counter.max_rate", "Caudal para señal máxima (items/min)");
+        add("creatisfactory.belt_counter.max_rate.fine", "Hasta 100");
+        add("creatisfactory.belt_counter.max_rate.coarse", "Hasta 1000");
         add("creatisfactory.belt_counter.goggles.title", "Contador de cinta:");
         add("creatisfactory.belt_counter.goggles.total", "Caudal: %s items/min");
         add("creatisfactory.belt_counter.goggles.empty", "No pasa nada por la cinta");

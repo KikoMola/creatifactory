@@ -13,7 +13,7 @@ public final class CSConfig {
     public static final ModConfigSpec.IntValue BELT_COUNTER_DEFAULT_MAX = SERVER
             .comment("Default flow (items/min) at which a newly placed Belt Counter outputs a full redstone signal (15).",
                     "Each counter can be tuned in-game with the value box on its top.")
-            .defineInRange("defaultMaxRate", 240, 1, 4096);
+            .defineInRange("defaultMaxRate", 240, 1, 1000);
 
     static {
         SERVER.pop();

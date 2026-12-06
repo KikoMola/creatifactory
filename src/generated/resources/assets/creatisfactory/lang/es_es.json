@@ -10,6 +10,8 @@
   "creatisfactory.belt_counter.goggles.title": "Contador de cinta:",
   "creatisfactory.belt_counter.goggles.total": "Caudal: %s items/min",
   "creatisfactory.belt_counter.max_rate": "Caudal para señal máxima (items/min)",
+  "creatisfactory.belt_counter.max_rate.coarse": "Hasta 1000",
+  "creatisfactory.belt_counter.max_rate.fine": "Hasta 100",
   "creatisfactory.display_source.belt_counter": "Caudal de la cinta",
   "item.creatisfactory.ball_bearing": "Rodamiento de bolas",
   "item.creatisfactory.ball_bearing.tooltip.summary": "Pieza básica de los _sensores_ y del Astrolabio. Se fabrica _prensando_ una pepita de hierro y _lijando_ el resultado.",

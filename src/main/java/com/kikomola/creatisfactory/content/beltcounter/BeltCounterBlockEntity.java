@@ -45,7 +45,7 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
     private static final int MIN_EXTRAPOLATION_TICKS = 20 * 10;
     private static final int UPDATE_INTERVAL = 10;
     private static final int SYNCED_ITEMS = 8;
-    private static final int MAX_RATE_LIMIT = 1024;
+    private static final int MAX_RATE_LIMIT = BeltCounterMaxRateBehaviour.MAX;
     private static final int FALLBACK_DEFAULT_MAX = 240;
 
     private ScrollValueBehaviour maxRate;
@@ -66,9 +66,8 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        maxRate = new ScrollValueBehaviour(Component.translatable("creatisfactory.belt_counter.max_rate"), this,
+        maxRate = new BeltCounterMaxRateBehaviour(Component.translatable("creatisfactory.belt_counter.max_rate"), this,
                 new CenteredSideValueBoxTransform((state, direction) -> direction == Direction.UP))
-                .between(1, MAX_RATE_LIMIT)
                 .withCallback(value -> updateSignal());
         maxRate.setValue(defaultMaxRate());
         behaviours.add(maxRate);
