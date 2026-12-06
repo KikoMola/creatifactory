@@ -1,3 +1,19 @@
 {
+  "block.creatisfactory.belt_counter": "Contador de cinta",
+  "block.creatisfactory.belt_counter.tooltip.behaviour1": "Muestra el caudal en sus pantallas y con las _gafas de ingeniero_, y emite _redstone_ proporcional a él.",
+  "block.creatisfactory.belt_counter.tooltip.behaviour2": "Envía el caudal a pantallas y _Display Boards_.",
+  "block.creatisfactory.belt_counter.tooltip.condition1": "Con items en la cinta",
+  "block.creatisfactory.belt_counter.tooltip.condition2": "Con un Display Link",
+  "block.creatisfactory.belt_counter.tooltip.summary": "Se coloca sobre una _cinta_, como un túnel, y mide cuántos _items por minuto_ pasan por ella.",
+  "creatisfactory.belt_counter.goggles.empty": "No pasa nada por la cinta",
+  "creatisfactory.belt_counter.goggles.signal": "Redstone %s/15 (máximo a %s/min)",
+  "creatisfactory.belt_counter.goggles.title": "Contador de cinta:",
+  "creatisfactory.belt_counter.goggles.total": "Caudal: %s items/min",
+  "creatisfactory.belt_counter.max_rate": "Caudal para señal máxima (items/min)",
+  "creatisfactory.display_source.belt_counter": "Caudal de la cinta",
+  "item.creatisfactory.ball_bearing": "Rodamiento de bolas",
+  "item.creatisfactory.ball_bearing.tooltip.summary": "Pieza básica de los _sensores_ y del Astrolabio. Se fabrica _prensando_ una pepita de hierro y _lijando_ el resultado.",
+  "item.creatisfactory.unpolished_ball_bearing": "Rodamiento sin pulir",
+  "item.creatisfactory.unpolished_ball_bearing.tooltip.summary": "Una pepita de hierro prensada. Líjala para obtener un _Rodamiento de bolas_.",
   "itemGroup.creatisfactory.main": "Create: Creatisfactory"
 }

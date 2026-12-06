@@ -1,3 +1,19 @@
 {
+  "block.creatisfactory.belt_counter": "Belt Counter",
+  "block.creatisfactory.belt_counter.tooltip.behaviour1": "Shows the flow on its screens and through _Engineer's Goggles_, and emits a _redstone_ signal proportional to it.",
+  "block.creatisfactory.belt_counter.tooltip.behaviour2": "Sends the flow to displays and _Display Boards_.",
+  "block.creatisfactory.belt_counter.tooltip.condition1": "With items on the belt",
+  "block.creatisfactory.belt_counter.tooltip.condition2": "With a Display Link",
+  "block.creatisfactory.belt_counter.tooltip.summary": "Sits on a _belt_ like a tunnel and measures how many _items per minute_ pass through it.",
+  "creatisfactory.belt_counter.goggles.empty": "Nothing is passing",
+  "creatisfactory.belt_counter.goggles.signal": "Redstone %s/15 (full at %s/min)",
+  "creatisfactory.belt_counter.goggles.title": "Belt Counter:",
+  "creatisfactory.belt_counter.goggles.total": "Flow: %s items/min",
+  "creatisfactory.belt_counter.max_rate": "Flow for full signal (items/min)",
+  "creatisfactory.display_source.belt_counter": "Belt Flow",
+  "item.creatisfactory.ball_bearing": "Ball Bearing",
+  "item.creatisfactory.ball_bearing.tooltip.summary": "Basic part of _sensors_ and the Astrolabe. Made by _pressing_ an iron nugget and _sanding_ the result.",
+  "item.creatisfactory.unpolished_ball_bearing": "Unpolished Ball Bearing",
+  "item.creatisfactory.unpolished_ball_bearing.tooltip.summary": "A pressed iron nugget. _Sand_ it to get a _Ball Bearing_.",
   "itemGroup.creatisfactory.main": "Create: Creatisfactory"
 }

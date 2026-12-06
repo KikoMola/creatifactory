@@ -1,3 +1,19 @@
 {
+  "block.creatisfactory.belt_counter": "ɹǝʇunoƆ ʇןǝᗺ",
+  "block.creatisfactory.belt_counter.tooltip.behaviour1": "˙ʇı oʇ ןɐuoıʇɹodoɹd ןɐubıs ‾ǝuoʇspǝɹ‾ ɐ sʇıɯǝ puɐ '‾sǝןbbo⅁ s,ɹǝǝuıbuƎ‾ ɥbnoɹɥʇ puɐ suǝǝɹɔs sʇı uo ʍoןɟ ǝɥʇ sʍoɥS",
+  "block.creatisfactory.belt_counter.tooltip.behaviour2": "˙‾spɹɐoᗺ ʎɐןdsıᗡ‾ puɐ sʎɐןdsıp oʇ ʍoןɟ ǝɥʇ spuǝS",
+  "block.creatisfactory.belt_counter.tooltip.condition1": "ʇןǝq ǝɥʇ uo sɯǝʇı ɥʇıM",
+  "block.creatisfactory.belt_counter.tooltip.condition2": "ʞuıꞀ ʎɐןdsıᗡ ɐ ɥʇıM",
+  "block.creatisfactory.belt_counter.tooltip.summary": "˙ʇı ɥbnoɹɥʇ ssɐd ‾ǝʇnuıɯ ɹǝd sɯǝʇı‾ ʎuɐɯ ʍoɥ sǝɹnsɐǝɯ puɐ ןǝuunʇ ɐ ǝʞıן ‾ʇןǝq‾ ɐ uo sʇıS",
+  "creatisfactory.belt_counter.goggles.empty": "buıssɐd sı buıɥʇoN",
+  "creatisfactory.belt_counter.goggles.signal": ")uıɯ/%s ʇɐ ןןnɟ( ϛƖ/%s ǝuoʇspǝᴚ",
+  "creatisfactory.belt_counter.goggles.title": ":ɹǝʇunoƆ ʇןǝᗺ",
+  "creatisfactory.belt_counter.goggles.total": "uıɯ/sɯǝʇı %s :ʍoןℲ",
+  "creatisfactory.belt_counter.max_rate": ")uıɯ/sɯǝʇı( ןɐubıs ןןnɟ ɹoɟ ʍoןℲ",
+  "creatisfactory.display_source.belt_counter": "ʍoןℲ ʇןǝᗺ",
+  "item.creatisfactory.ball_bearing": "buıɹɐǝᗺ ןןɐᗺ",
+  "item.creatisfactory.ball_bearing.tooltip.summary": "˙ʇןnsǝɹ ǝɥʇ ‾buıpuɐs‾ puɐ ʇǝbbnu uoɹı uɐ ‾buıssǝɹd‾ ʎq ǝpɐW ˙ǝqɐןoɹʇsⱯ ǝɥʇ puɐ ‾sɹosuǝs‾ ɟo ʇɹɐd ɔısɐᗺ",
+  "item.creatisfactory.unpolished_ball_bearing": "buıɹɐǝᗺ ןןɐᗺ pǝɥsıןodu∩",
+  "item.creatisfactory.unpolished_ball_bearing.tooltip.summary": "˙‾buıɹɐǝᗺ ןןɐᗺ‾ ɐ ʇǝb oʇ ʇı ‾puɐS‾ ˙ʇǝbbnu uoɹı pǝssǝɹd Ɐ",
   "itemGroup.creatisfactory.main": "ʎɹoʇɔɐɟsıʇɐǝɹƆ :ǝʇɐǝɹƆ"
 }

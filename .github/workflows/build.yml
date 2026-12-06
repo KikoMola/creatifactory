@@ -27,6 +27,9 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
+      - name: Run game tests
+        run: ./gradlew runGameTestServer
+
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:

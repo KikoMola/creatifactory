@@ -44,13 +44,15 @@ Addon para [Create](https://www.curseforge.com/minecraft/mc-mods/create) que da 
 
 El primer bloque de verdad. Es pequeño, pero valida la integración con las cintas, el render y los Display Links.
 
-- [ ] Bloque **Contador de cinta** que se coloca sobre una cinta, como un túnel.
-- [ ] Cuenta items por tipo en una ventana deslizante de 60 s y calcula items/min.
-- [ ] Muestra el valor en su cara frontal (renderer con texto) y al mirarlo con las gafas de ingeniero.
-- [ ] Emite redstone proporcional al caudal (0–15) con un máximo configurable.
-- [ ] Fuente para los **Display Links** de Create.
-- [ ] Item **Rodamiento de bolas** con receta de prensado y lijado de Create (datagen).
-- [ ] Modelo en Blockbench reutilizando texturas de andesita de Create.
+- [x] Bloque **Contador de cinta** que se coloca sobre una cinta, como un túnel.
+- [x] Cuenta items por tipo en una ventana deslizante de 60 s y calcula items/min.
+- [x] Muestra el valor en su cara frontal (renderer con texto) y al mirarlo con las gafas de ingeniero.
+- [x] Emite redstone proporcional al caudal (0–15) con un máximo configurable.
+- [x] Fuente para los **Display Links** de Create.
+- [x] Item **Rodamiento de bolas** con receta de prensado y lijado de Create (datagen): pepita de hierro → prensa → *Rodamiento sin pulir* → lija.
+- [x] Modelo en Blockbench reutilizando texturas de andesita de Create.
+
+Prueba automática: `./gradlew runGameTestServer` monta una cinta con motor creativo, mete 120 items/min y comprueba caudal y redstone.
 
 **Hecho cuando:** pones el contador en una cinta con 120 items/min y muestra 120 ± 2 en el bloque, en las gafas y en un Display Board.
 

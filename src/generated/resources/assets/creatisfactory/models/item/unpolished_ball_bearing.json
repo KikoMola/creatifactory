@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creatisfactory:item/unpolished_ball_bearing"
+  }
+}

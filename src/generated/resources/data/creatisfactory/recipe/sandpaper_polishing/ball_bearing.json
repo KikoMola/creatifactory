@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "creatisfactory:unpolished_ball_bearing"
+    }
+  ],
+  "results": [
+    {
+      "id": "creatisfactory:ball_bearing"
+    }
+  ]
+}

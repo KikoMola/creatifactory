@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creatisfactory:block/belt_counter"
+    },
+    "axis=z": {
+      "model": "creatisfactory:block/belt_counter",
+      "y": 90
+    }
+  }
+}

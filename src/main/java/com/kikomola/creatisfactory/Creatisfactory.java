@@ -1,7 +1,12 @@
 package com.kikomola.creatisfactory;
 
 import com.kikomola.creatisfactory.data.CSDatagen;
+import com.kikomola.creatisfactory.data.CSLang;
+import com.kikomola.creatisfactory.registry.CSBlockEntities;
+import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.kikomola.creatisfactory.registry.CSCreativeTabs;
+import com.kikomola.creatisfactory.registry.CSDisplaySources;
+import com.kikomola.creatisfactory.registry.CSItems;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -29,6 +34,11 @@ public class Creatisfactory {
         REGISTRATE.registerEventListeners(modEventBus);
 
         CSCreativeTabs.register(modEventBus);
+        CSDisplaySources.register();
+        CSItems.register();
+        CSBlocks.register();
+        CSBlockEntities.register();
+        CSLang.register();
 
         modContainer.registerConfig(ModConfig.Type.SERVER, CSConfig.SERVER_SPEC);
 
