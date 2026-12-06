@@ -1,13 +1,9 @@
 package com.kikomola.creatisfactory.registry;
 
 import com.kikomola.creatisfactory.Creatisfactory;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.foundation.data.CreateRegistrate;
-import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -22,12 +18,7 @@ public final class CSCreativeTabs {
                     .title(Component.translatable("itemGroup." + Creatisfactory.ID + ".main"))
                     .withTabsBefore(ResourceKeyHolder.CREATE_PALETTES)
                     .icon(CSCreativeTabs::icon)
-                    .displayItems((params, output) -> {
-                        for (RegistryEntry<Item, Item> entry : Creatisfactory.REGISTRATE.getAll(Registries.ITEM)) {
-                            if (CreateRegistrate.isInCreativeTab(entry, CSCreativeTabs.MAIN))
-                                output.accept(entry.get());
-                        }
-                    })
+                    // El contenido lo añade Registrate: todo lo registrado tras setCreativeTab(MAIN) va a esta pestaña.
                     .build());
 
     static {
@@ -36,7 +27,7 @@ public final class CSCreativeTabs {
     }
 
     private static ItemStack icon() {
-        return AllBlocks.ANDESITE_TUNNEL.asStack();
+        return CSBlocks.BELT_COUNTER.asStack();
     }
 
     public static void register(IEventBus modEventBus) {

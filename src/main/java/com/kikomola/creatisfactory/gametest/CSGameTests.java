@@ -5,7 +5,9 @@ import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlockEntity;
 import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.kikomola.creatisfactory.registry.CSCreativeTabs;
+import com.kikomola.creatisfactory.registry.CSItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
@@ -36,6 +38,19 @@ public class CSGameTests {
     public static void modLoadsWithCreate(GameTestHelper helper) {
         helper.assertTrue(ModList.get().isLoaded("create"), "Create no está cargado");
         helper.assertTrue(CSCreativeTabs.MAIN.isBound(), "La pestaña de creativo no está registrada");
+        helper.succeed();
+    }
+
+    /**
+     * Los items del mod van a nuestra pestaña. Registrate la rellena solo en el cliente,
+     * así que aquí se comprueba la asignación, no el contenido construido.
+     */
+    @GameTest(template = FLOOR)
+    public static void itemsAssignedToCreativeTab(GameTestHelper helper) {
+        helper.assertTrue(CreateRegistrate.isInCreativeTab(CSBlocks.BELT_COUNTER, CSCreativeTabs.MAIN),
+                "El Contador de cinta no está asignado a la pestaña");
+        helper.assertTrue(CreateRegistrate.isInCreativeTab(CSItems.BALL_BEARING, CSCreativeTabs.MAIN),
+                "El Rodamiento de bolas no está asignado a la pestaña");
         helper.succeed();
     }
 
