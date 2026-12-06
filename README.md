@@ -32,11 +32,11 @@ Addon para [Create](https://www.curseforge.com/minecraft/mc-mods/create) que da 
 
 ### Hito 0 · Proyecto base (v0.0)
 
-- [ ] Proyecto NeoForge 1.21.1 con ModDevGradle y mod id `creatisfactory`.
-- [ ] Create 6.0.10 como dependencia en `build.gradle` y en `neoforge.mods.toml`.
-- [ ] Registro con Registrate (el mismo sistema que usa Create) y una pestaña de creativo propia.
-- [ ] Datagen funcionando: modelos, blockstates, lang `en_us` y `es_es`, recetas y loot tables.
-- [ ] CI en GitHub Actions que compila y adjunta el `.jar` en cada push.
+- [x] Proyecto NeoForge 1.21.1 con ModDevGradle y mod id `creatisfactory`.
+- [x] Create 6.0.10 como dependencia en `build.gradle` y en `neoforge.mods.toml`.
+- [x] Registro con Registrate (el mismo sistema que usa Create) y una pestaña de creativo propia.
+- [x] Datagen funcionando: modelos, blockstates, lang `en_us` y `es_es`, recetas y loot tables.
+- [x] CI en GitHub Actions que compila y adjunta el `.jar` en cada push.
 
 **Hecho cuando:** el mod arranca junto a Create en un mundo nuevo, sin errores en el log, y aparece su pestaña de creativo vacía.
 
