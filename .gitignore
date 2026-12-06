@@ -42,3 +42,6 @@ repo/
 ### Local dependencies (no se suben) ###
 /create-*.jar
 /libs/
+
+### Notas locales ###
+/ROADMAP.md
