@@ -1,0 +1,78 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "creatisfactory:polished_lens"
+  },
+  "loops": 4,
+  "results": [
+    {
+      "id": "creatisfactory:main_lens"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_main_lens"
+        },
+        {
+          "item": "creatisfactory:polished_lens"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_main_lens"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_main_lens"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_main_lens"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_main_lens"
+        },
+        {
+          "item": "creatisfactory:precision_gear"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_main_lens"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_main_lens"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_main_lens"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creatisfactory:incomplete_main_lens"
+  }
+}

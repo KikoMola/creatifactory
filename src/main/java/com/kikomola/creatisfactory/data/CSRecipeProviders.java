@@ -45,6 +45,10 @@ public final class CSRecipeProviders {
                 .require(CSItems.UNPOLISHED_BALL_BEARING.get())
                 .output(CSItems.BALL_BEARING.get()));
 
+        GeneratedRecipe POLISHED_LENS = create("polished_lens", b -> b
+                .require(CSItems.OPTICAL_GLASS.get())
+                .output(CSItems.POLISHED_LENS.get()));
+
         Polishing(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
             super(output, lookup, Creatisfactory.ID);
         }
@@ -56,6 +60,13 @@ public final class CSRecipeProviders {
                 .require(Items.COAL)
                 .require(Items.COAL)
                 .output(CSItems.STEEL_INGOT.get())
+                .requiresHeat(HeatCondition.HEATED));
+
+        GeneratedRecipe OPTICAL_GLASS = create("optical_glass", b -> b
+                .require(net.minecraft.tags.ItemTags.SAND)
+                .require(net.minecraft.tags.ItemTags.SAND)
+                .require(Items.QUARTZ)
+                .output(CSItems.OPTICAL_GLASS.get(), 2)
                 .requiresHeat(HeatCondition.HEATED));
 
         Mixing(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
@@ -82,6 +93,17 @@ public final class CSRecipeProviders {
                 .loops(2)
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.STEEL_INGOTS))
                 .addStep(CuttingRecipe::new, rb -> rb)
+                .addStep(PressingRecipe::new, rb -> rb));
+
+        /** La lente del telescopio: lentes pulidas montadas en un marco de latón. */
+        GeneratedRecipe MAIN_LENS = create("main_lens", b -> b
+                .require(CSItems.POLISHED_LENS.get())
+                .transitionTo(CSItems.INCOMPLETE_MAIN_LENS.get())
+                .addOutput(CSItems.MAIN_LENS.get(), 1)
+                .loops(4)
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.POLISHED_LENS.get()))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(com.simibubi.create.AllItems.BRASS_SHEET.get()))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.PRECISION_GEAR.get()))
                 .addStep(PressingRecipe::new, rb -> rb));
 
         Assembly(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

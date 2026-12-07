@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.PacketDistributor;
+import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -94,6 +94,57 @@ public final class Progression {
                     "creatisfactory.progress.needs_phase", next.requiresPhase()).withStyle(ChatFormatting.YELLOW), false);
     }
 
+    /** Fases del Astrolabio vistas desde el servidor. */
+    public static PhaseView phases(MinecraftServer server) {
+        ProgressData data = ProgressData.get(server);
+        return new PhaseView(data.phase, data.currentTier, PhaseManager.phases(), Map.copyOf(data.phaseDelivered));
+    }
+
+    /** Fases vistas desde un nivel: las del servidor o la copia del cliente. */
+    public static PhaseView phases(@Nullable Level level) {
+        if (level != null && !level.isClientSide && level.getServer() != null)
+            return phases(level.getServer());
+        return new PhaseView(ClientView.get().phase(), ClientView.get().currentTier(), ClientView.phases(),
+                ClientView.phaseDelivered());
+    }
+
+    /** Entrega items a la Terminal del Astrolabio para la siguiente fase. */
+    public static int deliverPhase(MinecraftServer server, ItemStack stack, boolean simulate) {
+        PhaseView view = phases(server);
+        int slot = view.slotFor(stack);
+        if (slot < 0)
+            return 0;
+        int accepted = Math.min(view.missing(slot), stack.getCount());
+        if (simulate || accepted <= 0)
+            return accepted;
+        ProgressData data = ProgressData.get(server);
+        data.phaseDelivered.merge(slot, accepted, Integer::sum);
+        data.setDirty();
+        if (phases(server).completion() >= 1)
+            completePhase(server);
+        requestSync();
+        return accepted;
+    }
+
+    /** Termina la fase en curso: el Astrolabio crece y se abren los tiers que la esperaban. */
+    public static void completePhase(MinecraftServer server) {
+        PhaseDefinition next = phases(server).next();
+        if (next == null)
+            return;
+        ProgressData data = ProgressData.get(server);
+        data.phase = next.phase();
+        data.phaseDelivered.clear();
+        data.setDirty();
+        requestSync();
+        Component message = Component.translatable("creatisfactory.astrolabe.phase_completed", next.phase(), next.name())
+                .withStyle(ChatFormatting.LIGHT_PURPLE);
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            player.sendSystemMessage(message);
+            player.level().playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.8f, 1);
+        }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new PhaseCompletedEvent(server, next.phase()));
+    }
+
     /** Fija el tier en curso y borra lo entregado (comando de administración). */
     public static void setTier(MinecraftServer server, int tier) {
         ProgressData data = ProgressData.get(server);
@@ -120,13 +171,13 @@ public final class Progression {
         if (!syncPending)
             return;
         syncPending = false;
-        com.kikomola.creatisfactory.network.CSPackets.sendToAll(server, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
+        com.kikomola.creatisfactory.network.CSPackets.sendToAll(server, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), PhaseManager.phases()));
     }
 
     public static void syncTo(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server != null) {
-            com.kikomola.creatisfactory.network.CSPackets.send(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
+            com.kikomola.creatisfactory.network.CSPackets.send(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), PhaseManager.phases()));
             com.kikomola.creatisfactory.upgrade.Upgrades.syncTo(player);
         }
     }
@@ -135,6 +186,15 @@ public final class Progression {
     public static final class ClientView {
         private static volatile ProgressSnapshot snapshot = ProgressSnapshot.EMPTY;
         private static volatile java.util.Map<Integer, Integer> phaseDelivered = java.util.Map.of();
+        private static volatile java.util.List<PhaseDefinition> phases = java.util.List.of();
+
+        public static java.util.List<PhaseDefinition> phases() {
+            return phases;
+        }
+
+        public static void setPhases(java.util.List<PhaseDefinition> value) {
+            phases = value;
+        }
 
         public static ProgressSnapshot get() {
             return snapshot;

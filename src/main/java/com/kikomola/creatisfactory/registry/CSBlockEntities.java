@@ -28,6 +28,9 @@ import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlockEntity;
 import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerRenderer;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
+import com.kikomola.creatisfactory.content.astrolabe.AstrolabeRenderer;
+import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlockEntity;
+import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -103,6 +106,19 @@ public final class CSBlockEntities {
             .renderer(() -> SplitShaftRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<AstrolabeTerminalBlockEntity> ASTROLABE_TERMINAL = Creatisfactory.REGISTRATE
+            .blockEntity("astrolabe_terminal", AstrolabeTerminalBlockEntity::new)
+            .validBlocks(CSBlocks.ASTROLABE_TERMINAL)
+            .renderer(() -> AstrolabeRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CardPunchBlockEntity> CARD_PUNCH = Creatisfactory.REGISTRATE
+            .blockEntity("card_punch", CardPunchBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(CSBlocks.CARD_PUNCH)
+            .renderer(() -> com.simibubi.create.content.kinetics.base.ShaftRenderer::new)
+            .register();
+
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(CSBlockEntities::registerCapabilities);
     }
@@ -111,6 +127,8 @@ public final class CSBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILESTONE_TABLE.get(),
                 (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CYLINDER_ANALYZER.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ASTROLABE_TERMINAL.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CARD_PUNCH.get(), (be, side) -> be.getAutomationHandler());
     }
 
     private CSBlockEntities() {

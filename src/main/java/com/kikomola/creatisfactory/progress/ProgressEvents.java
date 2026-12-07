@@ -29,6 +29,7 @@ public final class ProgressEvents {
     @SubscribeEvent
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new TierManager());
+        event.addListener(new PhaseManager());
         event.addListener(new com.kikomola.creatisfactory.upgrade.UpgradeManager());
     }
 

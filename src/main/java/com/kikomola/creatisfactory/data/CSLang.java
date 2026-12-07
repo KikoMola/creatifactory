@@ -266,6 +266,46 @@ public final class CSLang {
         r.addRawLang("creatisfactory.upgrade.engineers_stash.desc",
                 "8 precision mechanisms and 8 electron tubes, straight to your inventory.");
 
+        // Astrolabio (hito 6)
+        r.addRawLang("block.creatisfactory.astrolabe_terminal.tooltip.summary",
+                "The heart of the _Great Astrolabe_. Deliver each _phase_ here by hand, belt, funnel or Create _packages_; the Astrolabe grows above it.");
+        r.addRawLang("block.creatisfactory.astrolabe_terminal.tooltip.condition1",
+                "R-click with an empty hand");
+        r.addRawLang("block.creatisfactory.astrolabe_terminal.tooltip.behaviour1",
+                "Lists what the next phase still needs.");
+        r.addRawLang("block.creatisfactory.card_punch.tooltip.summary",
+                "Punches _paper_ into _Punched Cards_ using rotation from a shaft below.");
+        r.addRawLang("item.creatisfactory.main_lens.tooltip.summary",
+                "The lens of the Astrolabe's _telescope_. Needed for the _Optics_ phase.");
+        r.addRawLang("creatisfactory.card_punch.status",
+                "Paper: %s · Cards: %s");
+        r.addRawLang("creatisfactory.astrolabe.built",
+                "Phases built: %s");
+        r.addRawLang("creatisfactory.astrolabe.phase_title",
+                "Phase %s: %s");
+        r.addRawLang("creatisfactory.astrolabe.needs_tier",
+                "Available when you reach tier %s");
+        r.addRawLang("creatisfactory.astrolabe.complete",
+                "The Great Astrolabe is complete");
+        r.addRawLang("creatisfactory.astrolabe.phase_completed",
+                "The Great Astrolabe grows! Phase %s complete: %s");
+        r.addRawLang("creatisfactory.astrolabe.phase.1",
+                "Foundations");
+        r.addRawLang("creatisfactory.astrolabe.phase.1.desc",
+                "Armillary rings on a solid base. Opens tiers 3 and 4.");
+        r.addRawLang("creatisfactory.astrolabe.phase.2",
+                "Mechanism");
+        r.addRawLang("creatisfactory.astrolabe.phase.2.desc",
+                "Astronomical gears that move the rings. Opens tiers 5 and 6.");
+        r.addRawLang("creatisfactory.astrolabe.phase.3",
+                "Optics");
+        r.addRawLang("creatisfactory.astrolabe.phase.3.desc",
+                "A telescope that watches the sky. Starts the meteor showers and opens tier 7.");
+        r.addRawLang("creatisfactory.astrolabe.phase.4",
+                "Ignition");
+        r.addRawLang("creatisfactory.astrolabe.phase.4.desc",
+                "Light the Celestial Core and finish the Great Astrolabe.");
+
         // @lang-end
     }
 

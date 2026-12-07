@@ -1,0 +1,30 @@
+{
+  "phase": 2,
+  "name": {
+    "translate": "creatisfactory.astrolabe.phase.2"
+  },
+  "description": {
+    "translate": "creatisfactory.astrolabe.phase.2.desc"
+  },
+  "requires_tier": 5,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "creatisfactory:precision_gear"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:tempered_spring"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "create:precision_mechanism"
+      },
+      "count": 32
+    }
+  ]
+}

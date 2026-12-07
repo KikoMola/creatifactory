@@ -57,6 +57,32 @@ public final class CSItems {
             .lang("Memory Cylinder")
             .register();
 
+    public static final ItemEntry<Item> PUNCHED_CARD = Creatisfactory.REGISTRATE
+            .item("punched_card", Item::new)
+            .lang("Punched Card")
+            .register();
+
+    public static final ItemEntry<Item> OPTICAL_GLASS = Creatisfactory.REGISTRATE
+            .item("optical_glass", Item::new)
+            .lang("Optical Glass")
+            .register();
+
+    public static final ItemEntry<Item> POLISHED_LENS = Creatisfactory.REGISTRATE
+            .item("polished_lens", Item::new)
+            .lang("Polished Lens")
+            .register();
+
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_MAIN_LENS = Creatisfactory.REGISTRATE
+            .item("incomplete_main_lens", SequencedAssemblyItem::new)
+            .lang("Incomplete Main Lens")
+            .register();
+
+    public static final ItemEntry<Item> MAIN_LENS = Creatisfactory.REGISTRATE
+            .item("main_lens", Item::new)
+            .properties(p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE))
+            .lang("Main Lens")
+            .register();
+
     public static final ItemEntry<EngineersTabletItem> ENGINEERS_TABLET = Creatisfactory.REGISTRATE
             .item("engineers_tablet", EngineersTabletItem::new)
             .properties(p -> p.stacksTo(1))

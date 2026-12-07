@@ -187,6 +187,34 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.upgrade.engineers_stash", "Reserva del ingeniero");
         add("creatisfactory.upgrade.engineers_stash.desc", "8 mecanismos de precisión y 8 tubos de electrones, directos a tu inventario.");
 
+        // Astrolabio (hito 6)
+        add("block.creatisfactory.astrolabe_terminal", "Terminal del Astrolabio");
+        add("block.creatisfactory.astrolabe_terminal.tooltip.summary", "El corazón del _Gran Astrolabio_. Entrega aquí cada _fase_ a mano, por cinta, embudo o _paquetes_ de Create; el Astrolabio crece encima.");
+        add("block.creatisfactory.astrolabe_terminal.tooltip.condition1", "Clic derecho con la mano vacía");
+        add("block.creatisfactory.astrolabe_terminal.tooltip.behaviour1", "Indica lo que le falta a la siguiente fase.");
+        add("block.creatisfactory.card_punch", "Perforadora de tarjetas");
+        add("block.creatisfactory.card_punch.tooltip.summary", "Perfora _papel_ para hacer _Tarjetas perforadas_ con el giro de un eje por debajo.");
+        add("item.creatisfactory.punched_card", "Tarjeta perforada");
+        add("item.creatisfactory.optical_glass", "Vidrio óptico");
+        add("item.creatisfactory.polished_lens", "Lente pulida");
+        add("item.creatisfactory.incomplete_main_lens", "Lente principal incompleta");
+        add("item.creatisfactory.main_lens", "Lente principal");
+        add("item.creatisfactory.main_lens.tooltip.summary", "La lente del _telescopio_ del Astrolabio. Hace falta para la fase de _Óptica_.");
+        add("creatisfactory.card_punch.status", "Papel: %s · Tarjetas: %s");
+        add("creatisfactory.astrolabe.built", "Fases construidas: %s");
+        add("creatisfactory.astrolabe.phase_title", "Fase %s: %s");
+        add("creatisfactory.astrolabe.needs_tier", "Disponible al llegar al tier %s");
+        add("creatisfactory.astrolabe.complete", "El Gran Astrolabio está completo");
+        add("creatisfactory.astrolabe.phase_completed", "¡El Gran Astrolabio crece! Fase %s completada: %s");
+        add("creatisfactory.astrolabe.phase.1", "Cimientos");
+        add("creatisfactory.astrolabe.phase.1.desc", "Anillos armilares sobre una base firme. Abre los tiers 3 y 4.");
+        add("creatisfactory.astrolabe.phase.2", "Mecanismo");
+        add("creatisfactory.astrolabe.phase.2.desc", "Engranajes astronómicos que mueven los anillos. Abre los tiers 5 y 6.");
+        add("creatisfactory.astrolabe.phase.3", "Óptica");
+        add("creatisfactory.astrolabe.phase.3.desc", "Un telescopio que vigila el cielo. Empiezan las lluvias de meteoritos y se abre el tier 7.");
+        add("creatisfactory.astrolabe.phase.4", "Ignición");
+        add("creatisfactory.astrolabe.phase.4.desc", "Enciende el Núcleo celeste y termina el Gran Astrolabio.");
+
         // @lang-end
     }
 }

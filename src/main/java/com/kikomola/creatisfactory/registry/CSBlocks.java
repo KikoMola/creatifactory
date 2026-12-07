@@ -4,6 +4,8 @@ import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
 import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlock;
 import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlock;
+import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlock;
+import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlock;
 import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
@@ -288,6 +290,53 @@ public final class CSBlocks {
             .lang("Centrifugal Governor")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/centrifugal_governor_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<AstrolabeTerminalBlock> ASTROLABE_TERMINAL = Creatisfactory.REGISTRATE
+            .block("astrolabe_terminal", AstrolabeTerminalBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion().lightLevel(s -> 6))
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/astrolabe_terminal"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern("GKG")
+                    .pattern("BCB")
+                    .pattern("BBB")
+                    .define('G', Items.GLASS_PANE)
+                    .define('K', Items.CLOCK)
+                    .define('C', Items.COMPASS)
+                    .define('B', AllBlocks.BRASS_CASING)
+                    .unlockedBy("has_brass_casing", RegistrateRecipeProvider.has(AllBlocks.BRASS_CASING))
+                    .save(prov))
+            .lang("Astrolabe Terminal")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/astrolabe_terminal")))
+            .build()
+            .register();
+
+    public static final BlockEntry<CardPunchBlock> CARD_PUNCH = Creatisfactory.REGISTRATE
+            .block("card_punch", CardPunchBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 4))
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/card_punch"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern(" I ")
+                    .pattern("MCM")
+                    .pattern(" S ")
+                    .define('I', AllItems.IRON_SHEET)
+                    .define('M', AllItems.PRECISION_MECHANISM)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .define('S', AllBlocks.SHAFT)
+                    .unlockedBy("has_precision_mechanism", RegistrateRecipeProvider.has(AllItems.PRECISION_MECHANISM))
+                    .save(prov))
+            .lang("Card Punch")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/card_punch")))
             .build()
             .register();
 
