@@ -4,7 +4,7 @@
 
 An addon for [Create](https://www.curseforge.com/minecraft/mc-mods/create) that gives your factory goals. Produce materials, deliver them to a central project (the **Great Astrolabe**), and unlock the next tier. Everything is measured in real time with sensors and a control room.
 
-> **Status:** beta (`0.6.0`). All the planned content is in and covered by automated tests; balance, final textures and multiplayer testing are still pending. Expect changes between versions.
+> **Status:** beta (`0.7.1`). All the planned content is in and covered by automated tests; balance, final textures and multiplayer testing are still pending. Expect changes between versions.
 
 ## How it plays
 

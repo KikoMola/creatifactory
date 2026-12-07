@@ -125,4 +125,55 @@ public class EnergyGameTests {
             helper.succeed();
         });
     }
+
+    /**
+     * Ocho volantes en una red pequeña (una manivela, 256 SU): se reparten lo que sobra sin sobrecargarla nunca,
+     * aunque cada uno quiera hasta 1024 SU.
+     */
+    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 260)
+    public static void manyBuffersNeverOverstress(GameTestHelper helper) {
+        BlockPos crank = new BlockPos(0, 2, 2);
+        helper.setBlock(crank, com.simibubi.create.AllBlocks.HAND_CRANK.getDefaultState()
+                .setValue(com.simibubi.create.content.kinetics.crank.HandCrankBlock.FACING, Direction.WEST));
+        for (int x = 1; x <= 8; x++)
+            helper.setBlock(new BlockPos(x, 2, 2), CSBlocks.FLYWHEEL.getDefaultState().setValue(RotatedPillarKineticBlock.AXIS, Direction.Axis.X));
+        long[] nanos = {0};
+        int[] samples = {0};
+        helper.onEachTick(() -> {
+            if (helper.getTick() < 2 || helper.getTick() > 240)
+                return;
+            com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity c = helper.getBlockEntity(crank);
+            if (helper.getTick() % 4 == 0)
+                c.turn(false);
+            if (helper.getTick() < 20)
+                return;
+            float draw = 0;
+            long start = System.nanoTime();
+            for (int x = 1; x <= 8; x++) {
+                FlywheelBlockEntity be = helper.getBlockEntity(new BlockPos(x, 2, 2));
+                helper.assertFalse(be.isOverStressed(), "Red sobrecargada en el tick " + helper.getTick());
+                helper.assertFalse(be.isDischarging(), "El volante " + x + " descarga con la manivela girando");
+                draw += be.getChargeDraw();
+            }
+            nanos[0] += System.nanoTime() - start;
+            samples[0]++;
+            var network = c.getOrCreateNetwork();
+            helper.assertTrue(network.calculateStress() <= network.calculateCapacity(),
+                    "Estrés " + network.calculateStress() + " > capacidad " + network.calculateCapacity());
+            helper.assertTrue(draw <= c.calculateAddedStressCapacity() * Math.abs(c.getGeneratedSpeed()) + 1,
+                    "Los volantes piden " + draw);
+        });
+        helper.runAtTickTime(245, () -> {
+            float draw = 0, stored = 0;
+            for (int x = 1; x <= 8; x++) {
+                FlywheelBlockEntity be = helper.getBlockEntity(new BlockPos(x, 2, 2));
+                draw += be.getChargeDraw();
+                stored += be.getStoredEnergy();
+            }
+            helper.assertTrue(draw > 0 && stored > 0, "Los volantes no cargan: draw " + draw + ", stored " + stored);
+            com.kikomola.creatisfactory.Creatisfactory.LOGGER.info("manyBuffersNeverOverstress: draw total {} SU, guardado {}",
+                    draw, stored);
+            helper.succeed();
+        });
+    }
 }
