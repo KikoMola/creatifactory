@@ -298,6 +298,36 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.ponder.storage_sensor.text_2", "La ranura de filtro cuenta un solo item; el panel de valores fija el umbral de alerta en porcentaje");
         add("creatisfactory.ponder.storage_sensor.text_3", "Por debajo del umbral, o al llenarse, emite redstone y da una alerta");
 
+        // Logística de cintas
+        add("block.creatisfactory.proportional_splitter", "Divisor proporcional");
+        add("block.creatisfactory.proportional_splitter.tooltip.summary", "Reparte lo que entra por _detrás_ entre su _izquierda_, _frente_ y _derecha_ en una proporción exacta, item a item.");
+        add("block.creatisfactory.proportional_splitter.tooltip.condition1", "Pesos en la tapa");
+        add("block.creatisfactory.proportional_splitter.tooltip.behaviour1", "Cada salida recibe su parte: 1:2:3 manda exactamente 1, 2 y 3 de cada 6 items. Con _0_ la salida se apaga.");
+        add("block.creatisfactory.proportional_splitter.tooltip.condition2", "Si falta una salida o se atasca");
+        add("block.creatisfactory.proportional_splitter.tooltip.behaviour2", "Se salta, y las demás mantienen su proporción.");
+        add("block.creatisfactory.priority_merger", "Fusionador con prioridad");
+        add("block.creatisfactory.priority_merger.tooltip.summary", "Junta hasta tres líneas. Lo que entra por _detrás_ sale siempre primero; lo de los _lados_ solo pasa cuando detrás no hay nada esperando.");
+        add("block.creatisfactory.priority_merger.tooltip.condition1", "Cuando la salida es el cuello de botella");
+        add("block.creatisfactory.priority_merger.tooltip.behaviour1", "La entrada principal se lleva todo el hueco que necesite y las de los lados rellenan el resto.");
+        add("creatisfactory.splitter.left", "Izquierda");
+        add("creatisfactory.splitter.front", "Frente");
+        add("creatisfactory.splitter.right", "Derecha");
+        add("creatisfactory.splitter.weight.left", "Peso de la salida izquierda");
+        add("creatisfactory.splitter.weight.front", "Peso de la salida frontal");
+        add("creatisfactory.splitter.weight.right", "Peso de la salida derecha");
+        add("creatisfactory.merger.primary", "Principal (detrás)");
+        add("creatisfactory.merger.secondary", "Secundaria (lados)");
+        add("creatisfactory.merger.empty", "vacía");
+        add("creatisfactory.merger.sent", "%s items enviados");
+        add("creatisfactory.ponder.proportional_splitter.header", "Repartir en proporción");
+        add("creatisfactory.ponder.proportional_splitter.text_1", "El Divisor proporcional recibe items por detrás y los reparte entre izquierda, frente y derecha");
+        add("creatisfactory.ponder.proportional_splitter.text_2", "Las tres casillas de la tapa son los pesos de cada salida: con 1, 2 y 3 salen exactamente 1, 2 y 3 de cada 6 items");
+        add("creatisfactory.ponder.proportional_splitter.text_3", "Una salida con peso 0, sin nada delante o atascada se salta; las demás mantienen su proporción");
+        add("creatisfactory.ponder.priority_merger.header", "Juntar líneas con prioridad");
+        add("creatisfactory.ponder.priority_merger.text_1", "El Fusionador con prioridad junta lo que llega por detrás y por los lados en una sola salida, por delante");
+        add("creatisfactory.ponder.priority_merger.text_2", "Lo de detrás sale siempre primero; lo de los lados solo pasa cuando detrás no hay nada esperando");
+        add("creatisfactory.ponder.priority_merger.text_3", "Úsalo para gastar primero subproductos o sobrantes y completar con material nuevo solo lo que falte");
+
         // @lang-end
     }
 }

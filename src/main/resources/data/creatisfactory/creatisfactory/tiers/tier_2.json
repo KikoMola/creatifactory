@@ -19,6 +19,7 @@
   ],
   "unlocks": [
     "creatisfactory:flywheel",
-    "creatisfactory:priority_clutch"
+    "creatisfactory:priority_clutch",
+    "creatisfactory:proportional_splitter"
   ]
 }

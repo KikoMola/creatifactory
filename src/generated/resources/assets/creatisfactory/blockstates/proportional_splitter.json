@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "creatisfactory:block/proportional_splitter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "creatisfactory:block/proportional_splitter"
+    },
+    "facing=south": {
+      "model": "creatisfactory:block/proportional_splitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "creatisfactory:block/proportional_splitter",
+      "y": 270
+    }
+  }
+}

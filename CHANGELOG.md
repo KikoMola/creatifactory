@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New **Proportional Splitter** (tier 2): splits a line between three outputs in an exact ratio set with a weight per output.
+- New **Priority Merger** (tier 4): joins up to three lines, always emptying the back input before the sides.
+- Both accept items from belts, funnels, chutes and hoppers, and push into belts, Create machines and inventories.
+
 ## 0.7.1
 
 - Fixed: the Belt Counter didn't show up in its Ponder scene.

@@ -7,6 +7,8 @@ import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlock;
 import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlock;
 import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlock;
 import com.kikomola.creatisfactory.content.meteor.MeteorDetectorBlock;
+import com.kikomola.creatisfactory.content.logistics.PriorityMergerBlock;
+import com.kikomola.creatisfactory.content.logistics.ProportionalSplitterBlock;
 import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
@@ -381,6 +383,50 @@ public final class CSBlocks {
             .lang("Meteor Detector")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/meteor_detector")))
+            .build()
+            .register();
+
+    public static final BlockEntry<ProportionalSplitterBlock> PROPORTIONAL_SPLITTER = Creatisfactory.REGISTRATE
+            .block("proportional_splitter", ProportionalSplitterBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/proportional_splitter"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern(" T ")
+                    .pattern("TCT")
+                    .pattern(" E ")
+                    .define('T', AllBlocks.ANDESITE_TUNNEL)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .define('E', AllItems.ELECTRON_TUBE)
+                    .unlockedBy("has_brass_casing", RegistrateRecipeProvider.has(AllBlocks.BRASS_CASING))
+                    .save(prov))
+            .lang("Proportional Splitter")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/proportional_splitter")))
+            .build()
+            .register();
+
+    public static final BlockEntry<PriorityMergerBlock> PRIORITY_MERGER = Creatisfactory.REGISTRATE
+            .block("priority_merger", PriorityMergerBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/priority_merger"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern(" M ")
+                    .pattern("TCT")
+                    .pattern(" T ")
+                    .define('M', AllItems.PRECISION_MECHANISM)
+                    .define('T', AllBlocks.ANDESITE_TUNNEL)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .unlockedBy("has_precision_mechanism", RegistrateRecipeProvider.has(AllItems.PRECISION_MECHANISM))
+                    .save(prov))
+            .lang("Priority Merger")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/priority_merger")))
             .build()
             .register();
 

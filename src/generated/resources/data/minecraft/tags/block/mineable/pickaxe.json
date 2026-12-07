@@ -14,6 +14,8 @@
     "creatisfactory:astrolabe_terminal",
     "creatisfactory:card_punch",
     "creatisfactory:meteorite_fragment",
-    "creatisfactory:meteor_detector"
+    "creatisfactory:meteor_detector",
+    "creatisfactory:proportional_splitter",
+    "creatisfactory:priority_merger"
   ]
 }

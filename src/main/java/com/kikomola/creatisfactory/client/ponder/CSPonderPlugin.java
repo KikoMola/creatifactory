@@ -32,5 +32,7 @@ public class CSPonderPlugin implements PonderPlugin {
         h.addStoryBoard(CSBlocks.CARD_PUNCH, "card_punch", CSPonderShowcase::cardPunch);
         h.addStoryBoard(CSBlocks.ASTROLABE_TERMINAL, "astrolabe_terminal", CSPonderShowcase::astrolabeTerminal);
         h.addStoryBoard(CSBlocks.METEOR_DETECTOR, "meteor_detector", CSPonderShowcase::meteorDetector);
+        h.addStoryBoard(CSBlocks.PROPORTIONAL_SPLITTER, "proportional_splitter", CSPonderShowcase::proportionalSplitter);
+        h.addStoryBoard(CSBlocks.PRIORITY_MERGER, "priority_merger", CSPonderShowcase::priorityMerger);
     }
 }

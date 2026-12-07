@@ -110,6 +110,20 @@ public final class CSPonderShowcase {
                 "Right-click it for the exact spot. Mine the fragments in the crater for Meteoric Iron");
     }
 
+    public static void proportionalSplitter(SceneBuilder b, SceneBuildingUtil u) {
+        showcase(b, u, "proportional_splitter", "Splitting in Proportion", u.grid().at(2, 1, 2),
+                "The Proportional Splitter takes items from the back and shares them between left, front and right",
+                "The three boxes on top are the weights of each output: 1, 2 and 3 send exactly 1, 2 and 3 of every 6 items",
+                "An output with weight 0, with nothing in front or jammed is skipped; the others keep their ratio");
+    }
+
+    public static void priorityMerger(SceneBuilder b, SceneBuildingUtil u) {
+        showcase(b, u, "priority_merger", "Merging with Priority", u.grid().at(2, 1, 2),
+                "The Priority Merger joins what comes from the back and the sides into a single output at the front",
+                "The back always goes first; the sides only get through when the back has nothing waiting",
+                "Use it to spend by-products or leftovers first, and top up with fresh material only what's missing");
+    }
+
     private CSPonderShowcase() {
     }
 }

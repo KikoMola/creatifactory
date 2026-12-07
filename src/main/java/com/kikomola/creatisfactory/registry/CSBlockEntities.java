@@ -33,6 +33,8 @@ import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlockEntit
 import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlockEntity;
 import com.kikomola.creatisfactory.content.meteor.MeteorDetectorBlockEntity;
 import com.kikomola.creatisfactory.content.meteor.MeteorDetectorRenderer;
+import com.kikomola.creatisfactory.content.logistics.PriorityMergerBlockEntity;
+import com.kikomola.creatisfactory.content.logistics.ProportionalSplitterBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -127,6 +129,17 @@ public final class CSBlockEntities {
             .renderer(() -> MeteorDetectorRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<ProportionalSplitterBlockEntity> PROPORTIONAL_SPLITTER = Creatisfactory.REGISTRATE
+            .blockEntity("proportional_splitter", ProportionalSplitterBlockEntity::new)
+            .validBlocks(CSBlocks.PROPORTIONAL_SPLITTER)
+            .renderer(() -> com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<PriorityMergerBlockEntity> PRIORITY_MERGER = Creatisfactory.REGISTRATE
+            .blockEntity("priority_merger", PriorityMergerBlockEntity::new)
+            .validBlocks(CSBlocks.PRIORITY_MERGER)
+            .register();
+
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(CSBlockEntities::registerCapabilities);
     }
@@ -137,6 +150,8 @@ public final class CSBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CYLINDER_ANALYZER.get(), (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ASTROLABE_TERMINAL.get(), (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CARD_PUNCH.get(), (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PROPORTIONAL_SPLITTER.get(), (be, side) -> be.getItemHandler(side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PRIORITY_MERGER.get(), (be, side) -> be.getItemHandler(side));
     }
 
     private CSBlockEntities() {

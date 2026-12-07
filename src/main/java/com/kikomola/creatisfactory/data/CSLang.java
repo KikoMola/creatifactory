@@ -365,6 +365,44 @@ public final class CSLang {
         // Ponder (hito 8)
 
 
+        // Logística de cintas
+        r.addRawLang("block.creatisfactory.proportional_splitter.tooltip.summary",
+                "Splits what enters from the _back_ between its _left_, _front_ and _right_ in an exact ratio, one item at a time.");
+        r.addRawLang("block.creatisfactory.proportional_splitter.tooltip.condition1",
+                "Weights on top");
+        r.addRawLang("block.creatisfactory.proportional_splitter.tooltip.behaviour1",
+                "Each output gets its share: 1:2:3 sends exactly 1, 2 and 3 of every 6 items. _0_ turns an output off.");
+        r.addRawLang("block.creatisfactory.proportional_splitter.tooltip.condition2",
+                "When an output is missing or jammed");
+        r.addRawLang("block.creatisfactory.proportional_splitter.tooltip.behaviour2",
+                "It's skipped, and the others keep their ratio.");
+        r.addRawLang("block.creatisfactory.priority_merger.tooltip.summary",
+                "Joins up to three lines. What enters from the _back_ always goes first; the _sides_ only get through when the back has nothing waiting.");
+        r.addRawLang("block.creatisfactory.priority_merger.tooltip.condition1",
+                "When the output is the bottleneck");
+        r.addRawLang("block.creatisfactory.priority_merger.tooltip.behaviour1",
+                "The main input takes all the room it needs, and the side inputs fill the rest.");
+        r.addRawLang("creatisfactory.splitter.left",
+                "Left");
+        r.addRawLang("creatisfactory.splitter.front",
+                "Front");
+        r.addRawLang("creatisfactory.splitter.right",
+                "Right");
+        r.addRawLang("creatisfactory.splitter.weight.left",
+                "Left output weight");
+        r.addRawLang("creatisfactory.splitter.weight.front",
+                "Front output weight");
+        r.addRawLang("creatisfactory.splitter.weight.right",
+                "Right output weight");
+        r.addRawLang("creatisfactory.merger.primary",
+                "Main (back)");
+        r.addRawLang("creatisfactory.merger.secondary",
+                "Secondary (sides)");
+        r.addRawLang("creatisfactory.merger.empty",
+                "empty");
+        r.addRawLang("creatisfactory.merger.sent",
+                "%s items sent");
+
         // @lang-end
     }
 

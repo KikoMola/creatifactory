@@ -19,6 +19,7 @@
     }
   ],
   "unlocks": [
-    "creatisfactory:centrifugal_governor"
+    "creatisfactory:centrifugal_governor",
+    "creatisfactory:priority_merger"
   ]
 }
