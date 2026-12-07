@@ -1,0 +1,24 @@
+{
+  "tier": 4,
+  "name": {
+    "translate": "creatisfactory.tier.4"
+  },
+  "requires_phase": 1,
+  "deliveries": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/steel"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:precision_gear"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": [
+    "creatisfactory:centrifugal_governor"
+  ]
+}

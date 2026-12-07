@@ -1,0 +1,22 @@
+{
+  "tier": 6,
+  "name": {
+    "translate": "creatisfactory.tier.6"
+  },
+  "requires_phase": 2,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "creatisfactory:optical_glass"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:polished_lens"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": []
+}

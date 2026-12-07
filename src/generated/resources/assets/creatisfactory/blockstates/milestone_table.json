@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "creatisfactory:block/milestone_table",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "creatisfactory:block/milestone_table"
+    },
+    "facing=south": {
+      "model": "creatisfactory:block/milestone_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "creatisfactory:block/milestone_table",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "tier": 3,
+  "name": {
+    "translate": "creatisfactory.tier.3"
+  },
+  "requires_phase": 1,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "create:precision_mechanism"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:tempered_spring"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": [
+    "creatisfactory:spring_battery",
+    "creatisfactory:card_punch",
+    "creatisfactory:control_display"
+  ]
+}

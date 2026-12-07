@@ -2,6 +2,9 @@ package com.kikomola.creatisfactory.registry;
 
 import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
+import com.kikomola.creatisfactory.content.milestone.MilestoneTableBlock;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.world.item.Items;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
@@ -36,6 +39,28 @@ public final class CSBlocks {
             .lang("Belt Counter")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/belt_counter")))
+            .build()
+            .register();
+
+    public static final BlockEntry<MilestoneTableBlock> MILESTONE_TABLE = Creatisfactory.REGISTRATE
+            .block("milestone_table", MilestoneTableBlock::new)
+            .initialProperties(SharedProperties::wooden)
+            .properties(p -> p.mapColor(MapColor.STONE).sound(SoundType.WOOD).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/milestone_table"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern("BPB")
+                    .pattern("ACA")
+                    .define('B', Items.BOOK)
+                    .define('P', Items.PAPER)
+                    .define('A', AllItems.ANDESITE_ALLOY)
+                    .define('C', AllBlocks.ANDESITE_CASING)
+                    .unlockedBy("has_andesite_casing", RegistrateRecipeProvider.has(AllBlocks.ANDESITE_CASING))
+                    .save(prov))
+            .lang("Milestone Table")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/milestone_table")))
             .build()
             .register();
 

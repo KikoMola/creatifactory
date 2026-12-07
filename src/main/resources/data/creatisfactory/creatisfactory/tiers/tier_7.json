@@ -1,0 +1,22 @@
+{
+  "tier": 7,
+  "name": {
+    "translate": "creatisfactory.tier.7"
+  },
+  "requires_phase": 3,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "creatisfactory:meteoric_iron"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:celestial_alloy"
+      },
+      "count": 16
+    }
+  ],
+  "unlocks": []
+}

@@ -2,6 +2,7 @@ package com.kikomola.creatisfactory;
 
 import com.kikomola.creatisfactory.data.CSDatagen;
 import com.kikomola.creatisfactory.data.CSLang;
+import com.kikomola.creatisfactory.network.CSPackets;
 import com.kikomola.creatisfactory.registry.CSBlockEntities;
 import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.kikomola.creatisfactory.registry.CSCreativeTabs;
@@ -37,7 +38,8 @@ public class Creatisfactory {
         CSDisplaySources.register();
         CSItems.register();
         CSBlocks.register();
-        CSBlockEntities.register();
+        CSBlockEntities.register(modEventBus);
+        CSPackets.register(modEventBus);
         CSLang.register();
 
         modContainer.registerConfig(ModConfig.Type.SERVER, CSConfig.SERVER_SPEC);

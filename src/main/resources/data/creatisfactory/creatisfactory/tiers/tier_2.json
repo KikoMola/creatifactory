@@ -1,0 +1,24 @@
+{
+  "tier": 2,
+  "name": {
+    "translate": "creatisfactory.tier.2"
+  },
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "creatisfactory:ball_bearing"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "create:brass_casing"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": [
+    "creatisfactory:flywheel",
+    "creatisfactory:priority_clutch"
+  ]
+}
