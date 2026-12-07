@@ -3,7 +3,10 @@ package com.kikomola.creatisfactory.registry;
 import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
 import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlock;
+import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlock;
 import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
+import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlock;
+import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
 import com.kikomola.creatisfactory.content.flywheel.FlywheelBlock;
 import com.kikomola.creatisfactory.content.priorityclutch.PriorityClutchBlock;
 import com.kikomola.creatisfactory.content.springbattery.SpringBatteryBlock;
@@ -231,6 +234,60 @@ public final class CSBlocks {
             .lang("Priority Clutch")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/priority_clutch_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<CylinderAnalyzerBlock> CYLINDER_ANALYZER = Creatisfactory.REGISTRATE
+            .block("cylinder_analyzer", CylinderAnalyzerBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 8))
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/cylinder_analyzer"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern("GEG")
+                    .pattern("BCB")
+                    .pattern(" S ")
+                    .define('G', Items.GLASS_PANE)
+                    .define('E', AllItems.ELECTRON_TUBE)
+                    .define('B', CSItems.BALL_BEARING)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .define('S', AllBlocks.SHAFT)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Cylinder Analyzer")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/cylinder_analyzer")))
+            .build()
+            .register();
+
+    public static final BlockEntry<CentrifugalGovernorBlock> CENTRIFUGAL_GOVERNOR = Creatisfactory.REGISTRATE
+            .block("centrifugal_governor", CentrifugalGovernorBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> CentrifugalGovernorBlockEntity.STRESS_IMPACT))
+            .blockstate((ctx, prov) -> prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
+                Direction.Axis axis = state.getValue(RotatedPillarBlock.AXIS);
+                return ConfiguredModel.builder()
+                        .modelFile(prov.models().getExistingFile(Creatisfactory.asResource("block/centrifugal_governor")))
+                        .rotationX(axis == Direction.Axis.Y ? 0 : 90)
+                        .rotationY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0)
+                        .build();
+            }))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern(" P ")
+                    .pattern("GCG")
+                    .pattern(" P ")
+                    .define('P', CSItems.PRECISION_GEAR)
+                    .define('G', Items.GOLD_INGOT)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .unlockedBy("has_precision_gear", RegistrateRecipeProvider.has(CSItems.PRECISION_GEAR))
+                    .save(prov))
+            .lang("Centrifugal Governor")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/centrifugal_governor_item")))
             .build()
             .register();
 

@@ -25,6 +25,9 @@ import com.kikomola.creatisfactory.content.springbattery.SpringBatteryBlockEntit
 import com.kikomola.creatisfactory.content.springbattery.SpringBatteryRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
+import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlockEntity;
+import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerRenderer;
+import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -86,6 +89,20 @@ public final class CSBlockEntities {
             .renderer(() -> SplitShaftRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<CylinderAnalyzerBlockEntity> CYLINDER_ANALYZER = Creatisfactory.REGISTRATE
+            .blockEntity("cylinder_analyzer", CylinderAnalyzerBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(CSBlocks.CYLINDER_ANALYZER)
+            .renderer(() -> CylinderAnalyzerRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CentrifugalGovernorBlockEntity> CENTRIFUGAL_GOVERNOR = Creatisfactory.REGISTRATE
+            .blockEntity("centrifugal_governor", CentrifugalGovernorBlockEntity::new)
+            .visual(() -> SplitShaftVisual::new, false)
+            .validBlocks(CSBlocks.CENTRIFUGAL_GOVERNOR)
+            .renderer(() -> SplitShaftRenderer::new)
+            .register();
+
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(CSBlockEntities::registerCapabilities);
     }
@@ -93,6 +110,7 @@ public final class CSBlockEntities {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MILESTONE_TABLE.get(),
                 (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CYLINDER_ANALYZER.get(), (be, side) -> be.getItemHandler());
     }
 
     private CSBlockEntities() {

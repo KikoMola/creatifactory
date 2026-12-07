@@ -38,7 +38,7 @@ public final class TabletPayloads {
                 return;
             List<SensorReading> readings = SensorLinks.readings(player.server,
                     EngineersTabletItem.getFrequency(stack, player.registryAccess()));
-            PacketDistributor.sendToPlayer(player, new Readings(readings));
+            CSPackets.send(player, new Readings(readings));
         }
     }
 

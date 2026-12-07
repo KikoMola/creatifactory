@@ -8,6 +8,7 @@ import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.kikomola.creatisfactory.registry.CSCreativeTabs;
 import com.kikomola.creatisfactory.registry.CSDisplaySources;
 import com.kikomola.creatisfactory.registry.CSItems;
+import com.kikomola.creatisfactory.registry.CSRecipes;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
@@ -40,6 +41,7 @@ public class Creatisfactory {
         CSBlocks.register();
         CSBlockEntities.register(modEventBus);
         CSPackets.register(modEventBus);
+        CSRecipes.register(modEventBus);
         CSLang.register();
 
         modContainer.registerConfig(ModConfig.Type.SERVER, CSConfig.SERVER_SPEC);

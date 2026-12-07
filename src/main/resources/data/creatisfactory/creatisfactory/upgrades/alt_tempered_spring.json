@@ -1,0 +1,12 @@
+{
+  "type": "recipe",
+  "name": {
+    "translate": "creatisfactory.upgrade.alt_tempered_spring"
+  },
+  "description": {
+    "translate": "creatisfactory.upgrade.alt_tempered_spring.desc"
+  },
+  "icon": "creatisfactory:tempered_spring",
+  "weight": 10,
+  "requires_tier": 3
+}

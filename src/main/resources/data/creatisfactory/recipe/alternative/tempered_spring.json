@@ -1,0 +1,25 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:alt_tempered_spring",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+      "S",
+      "S",
+      "W"
+    ],
+    "key": {
+      "S": {
+        "tag": "c:ingots/steel"
+      },
+      "W": {
+        "item": "minecraft:water_bucket"
+      }
+    },
+    "result": {
+      "id": "creatisfactory:tempered_spring",
+      "count": 2
+    }
+  }
+}

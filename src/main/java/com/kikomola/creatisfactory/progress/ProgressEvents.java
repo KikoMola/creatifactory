@@ -29,6 +29,7 @@ public final class ProgressEvents {
     @SubscribeEvent
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new TierManager());
+        event.addListener(new com.kikomola.creatisfactory.upgrade.UpgradeManager());
     }
 
     /** Al entrar un jugador y tras /reload: los tiers pueden haber cambiado. */

@@ -120,13 +120,15 @@ public final class Progression {
         if (!syncPending)
             return;
         syncPending = false;
-        PacketDistributor.sendToAllPlayers(new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
+        com.kikomola.creatisfactory.network.CSPackets.sendToAll(server, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
     }
 
     public static void syncTo(ServerPlayer player) {
         MinecraftServer server = player.getServer();
-        if (server != null)
-            PacketDistributor.sendToPlayer(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
+        if (server != null) {
+            com.kikomola.creatisfactory.network.CSPackets.send(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered()));
+            com.kikomola.creatisfactory.upgrade.Upgrades.syncTo(player);
+        }
     }
 
     /** Copia del cliente, accesible sin cargar clases de cliente en el servidor dedicado. */

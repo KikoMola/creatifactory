@@ -198,6 +198,74 @@ public final class CSLang {
         r.addRawLang("creatisfactory.priority_clutch.branch",
                 "Branch needs %s SU to reconnect");
 
+        // Cilindros de memoria (hito 5)
+        r.addRawLang("item.creatisfactory.memory_cylinder.tooltip.summary",
+                "An old engineer's notes punched into brass. Found in _abandoned workshops_ and _fallen probe balloons_.");
+        r.addRawLang("item.creatisfactory.memory_cylinder.tooltip.condition1",
+                "In a Cylinder Analyzer");
+        r.addRawLang("item.creatisfactory.memory_cylinder.tooltip.behaviour1",
+                "Reveals _three upgrades_ to choose from.");
+        r.addRawLang("block.creatisfactory.cylinder_analyzer.tooltip.summary",
+                "Deciphers _Memory Cylinders_ using _rotational force_ from a shaft below. Pauses without enough stress.");
+        r.addRawLang("block.creatisfactory.cylinder_analyzer.tooltip.condition1",
+                "When the analysis finishes");
+        r.addRawLang("block.creatisfactory.cylinder_analyzer.tooltip.behaviour1",
+                "R-click to _choose one upgrade_ for the whole world.");
+        r.addRawLang("block.creatisfactory.centrifugal_governor.tooltip.summary",
+                "Overclock: the side _away from the source_ spins _twice as fast_, at the cost of extra _stress_.");
+        r.addRawLang("creatisfactory.analyzer.choose",
+                "Choose an upgrade");
+        r.addRawLang("creatisfactory.analyzer.ready",
+                "Analysis complete: R-click to choose");
+        r.addRawLang("creatisfactory.analyzer.empty",
+                "Insert a Memory Cylinder");
+        r.addRawLang("creatisfactory.analyzer.paused",
+                "Paused: needs rotation");
+        r.addRawLang("creatisfactory.analyzer.progress",
+                "Analysing: %s");
+        r.addRawLang("creatisfactory.analyzer.taken",
+                "Someone already chose that upgrade");
+        r.addRawLang("creatisfactory.upgrade.unlocked",
+                "New upgrade: %s");
+        r.addRawLang("creatisfactory.upgrade.type.recipe",
+                "Alternative recipe");
+        r.addRawLang("creatisfactory.upgrade.type.modifier",
+                "Machine upgrade");
+        r.addRawLang("creatisfactory.upgrade.type.item",
+                "Supplies");
+        r.addRawLang("creatisfactory.upgrade.alt_ball_bearing",
+                "Grinder's Shortcut");
+        r.addRawLang("creatisfactory.upgrade.alt_ball_bearing.desc",
+                "Craft 6 Ball Bearings from an iron ingot and sandpaper.");
+        r.addRawLang("creatisfactory.upgrade.alt_steel",
+                "Cementation");
+        r.addRawLang("creatisfactory.upgrade.alt_steel.desc",
+                "Craft 4 Steel Ingots from 4 iron ingots and a block of coal.");
+        r.addRawLang("creatisfactory.upgrade.alt_tempered_spring",
+                "Quench Bath");
+        r.addRawLang("creatisfactory.upgrade.alt_tempered_spring.desc",
+                "Craft 2 Tempered Springs from 2 steel ingots and a water bucket.");
+        r.addRawLang("creatisfactory.upgrade.alt_precision_gear",
+                "Hobbing Notes");
+        r.addRawLang("creatisfactory.upgrade.alt_precision_gear.desc",
+                "Craft a Precision Gear from 2 steel ingots, a cogwheel and a ball bearing.");
+        r.addRawLang("creatisfactory.upgrade.reinforced_springs",
+                "Reinforced Springs");
+        r.addRawLang("creatisfactory.upgrade.reinforced_springs.desc",
+                "Flywheels and Spring Batteries store 25% more energy.");
+        r.addRawLang("creatisfactory.upgrade.fast_reader",
+                "Fast Reader");
+        r.addRawLang("creatisfactory.upgrade.fast_reader.desc",
+                "Cylinder Analyzers work 50% faster.");
+        r.addRawLang("creatisfactory.upgrade.workshop_cache",
+                "Workshop Cache");
+        r.addRawLang("creatisfactory.upgrade.workshop_cache.desc",
+                "16 brass ingots and 16 ball bearings, straight to your inventory.");
+        r.addRawLang("creatisfactory.upgrade.engineers_stash",
+                "Engineer's Stash");
+        r.addRawLang("creatisfactory.upgrade.engineers_stash.desc",
+                "8 precision mechanisms and 8 electron tubes, straight to your inventory.");
+
         // @lang-end
     }
 

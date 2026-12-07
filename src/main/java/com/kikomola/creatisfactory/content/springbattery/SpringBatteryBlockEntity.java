@@ -95,7 +95,9 @@ public class SpringBatteryBlockEntity extends StressBufferBlockEntity {
 
     @Override
     public float getEnergyCapacity() {
-        return isActiveBuffer() ? CAPACITY_PER_BLOCK * height : 0;
+        return isActiveBuffer()
+                ? CAPACITY_PER_BLOCK * height * com.kikomola.creatisfactory.upgrade.Upgrades.modifier(level, "buffer_capacity")
+                : 0;
     }
 
     @Override

@@ -149,6 +149,44 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.priority_clutch.disconnected", "Rama cortada: red sobrecargada");
         add("creatisfactory.priority_clutch.branch", "La rama necesita %s SU para reconectarse");
 
+        // Cilindros de memoria (hito 5)
+        add("item.creatisfactory.memory_cylinder", "Cilindro de memoria");
+        add("item.creatisfactory.memory_cylinder.tooltip.summary", "Las notas de un viejo ingeniero perforadas en latón. Se encuentra en _talleres abandonados_ y _globos sonda caídos_.");
+        add("item.creatisfactory.memory_cylinder.tooltip.condition1", "En un Analizador de cilindros");
+        add("item.creatisfactory.memory_cylinder.tooltip.behaviour1", "Revela _tres mejoras_ para elegir.");
+        add("block.creatisfactory.cylinder_analyzer", "Analizador de cilindros");
+        add("block.creatisfactory.cylinder_analyzer.tooltip.summary", "Descifra _Cilindros de memoria_ con la _fuerza rotacional_ de un eje por debajo. Se pausa si falta estrés.");
+        add("block.creatisfactory.cylinder_analyzer.tooltip.condition1", "Al terminar el análisis");
+        add("block.creatisfactory.cylinder_analyzer.tooltip.behaviour1", "Clic derecho para _elegir una mejora_ para todo el mundo.");
+        add("block.creatisfactory.centrifugal_governor", "Regulador centrífugo");
+        add("block.creatisfactory.centrifugal_governor.tooltip.summary", "Overclock: el lado _contrario a la fuente_ gira al _doble_, a cambio de _estrés_ extra.");
+        add("creatisfactory.analyzer.choose", "Elige una mejora");
+        add("creatisfactory.analyzer.ready", "Análisis terminado: clic derecho para elegir");
+        add("creatisfactory.analyzer.empty", "Mete un Cilindro de memoria");
+        add("creatisfactory.analyzer.paused", "En pausa: necesita giro");
+        add("creatisfactory.analyzer.progress", "Analizando: %s");
+        add("creatisfactory.analyzer.taken", "Alguien ya eligió esa mejora");
+        add("creatisfactory.upgrade.unlocked", "Nueva mejora: %s");
+        add("creatisfactory.upgrade.type.recipe", "Receta alternativa");
+        add("creatisfactory.upgrade.type.modifier", "Mejora de máquina");
+        add("creatisfactory.upgrade.type.item", "Suministros");
+        add("creatisfactory.upgrade.alt_ball_bearing", "Atajo del amolador");
+        add("creatisfactory.upgrade.alt_ball_bearing.desc", "Fabrica 6 rodamientos con un lingote de hierro y papel de lija.");
+        add("creatisfactory.upgrade.alt_steel", "Cementación");
+        add("creatisfactory.upgrade.alt_steel.desc", "Fabrica 4 lingotes de acero con 4 de hierro y un bloque de carbón.");
+        add("creatisfactory.upgrade.alt_tempered_spring", "Baño de temple");
+        add("creatisfactory.upgrade.alt_tempered_spring.desc", "Fabrica 2 muelles templados con 2 lingotes de acero y un cubo de agua.");
+        add("creatisfactory.upgrade.alt_precision_gear", "Apuntes de tallado");
+        add("creatisfactory.upgrade.alt_precision_gear.desc", "Fabrica un engranaje de precisión con 2 lingotes de acero, un engranaje y un rodamiento.");
+        add("creatisfactory.upgrade.reinforced_springs", "Muelles reforzados");
+        add("creatisfactory.upgrade.reinforced_springs.desc", "Los volantes y baterías de muelle guardan un 25% más de energía.");
+        add("creatisfactory.upgrade.fast_reader", "Lectura rápida");
+        add("creatisfactory.upgrade.fast_reader.desc", "Los analizadores de cilindros trabajan un 50% más rápido.");
+        add("creatisfactory.upgrade.workshop_cache", "Alijo del taller");
+        add("creatisfactory.upgrade.workshop_cache.desc", "16 lingotes de latón y 16 rodamientos, directos a tu inventario.");
+        add("creatisfactory.upgrade.engineers_stash", "Reserva del ingeniero");
+        add("creatisfactory.upgrade.engineers_stash.desc", "8 mecanismos de precisión y 8 tubos de electrones, directos a tu inventario.");
+
         // @lang-end
     }
 }

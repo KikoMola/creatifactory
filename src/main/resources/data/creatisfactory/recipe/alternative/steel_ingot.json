@@ -1,0 +1,29 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:alt_steel",
+  "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+      {
+        "tag": "c:ingots/iron"
+      },
+      {
+        "tag": "c:ingots/iron"
+      },
+      {
+        "tag": "c:ingots/iron"
+      },
+      {
+        "tag": "c:ingots/iron"
+      },
+      {
+        "item": "minecraft:coal_block"
+      }
+    ],
+    "result": {
+      "id": "creatisfactory:steel_ingot",
+      "count": 4
+    }
+  }
+}

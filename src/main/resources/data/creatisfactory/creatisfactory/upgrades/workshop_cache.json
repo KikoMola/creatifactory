@@ -1,0 +1,22 @@
+{
+  "type": "item",
+  "name": {
+    "translate": "creatisfactory.upgrade.workshop_cache"
+  },
+  "description": {
+    "translate": "creatisfactory.upgrade.workshop_cache.desc"
+  },
+  "icon": "create:brass_ingot",
+  "weight": 6,
+  "requires_tier": 0,
+  "items": [
+    {
+      "id": "create:brass_ingot",
+      "count": 16
+    },
+    {
+      "id": "creatisfactory:ball_bearing",
+      "count": 16
+    }
+  ]
+}

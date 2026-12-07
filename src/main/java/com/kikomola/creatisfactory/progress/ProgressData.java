@@ -18,6 +18,8 @@ public class ProgressData extends SavedData {
     final Map<Integer, Integer> delivered = new HashMap<>();
     /** Entregas de la fase del Astrolabio en curso, por índice. */
     final Map<Integer, Integer> phaseDelivered = new HashMap<>();
+    /** Mejoras de cilindros de memoria elegidas. */
+    final java.util.Set<net.minecraft.resources.ResourceLocation> upgrades = new java.util.LinkedHashSet<>();
 
     public static ProgressData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -29,6 +31,11 @@ public class ProgressData extends SavedData {
         data.phase = tag.getInt("Phase");
         readMap(tag.getCompound("Delivered"), data.delivered);
         readMap(tag.getCompound("PhaseDelivered"), data.phaseDelivered);
+        for (net.minecraft.nbt.Tag id : tag.getList("Upgrades", net.minecraft.nbt.Tag.TAG_STRING)) {
+            net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id.getAsString());
+            if (rl != null)
+                data.upgrades.add(rl);
+        }
         return data;
     }
 
@@ -38,6 +45,10 @@ public class ProgressData extends SavedData {
         tag.putInt("Phase", phase);
         tag.put("Delivered", writeMap(delivered));
         tag.put("PhaseDelivered", writeMap(phaseDelivered));
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (net.minecraft.resources.ResourceLocation id : upgrades)
+            list.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));
+        tag.put("Upgrades", list);
         return tag;
     }
 
@@ -62,6 +73,24 @@ public class ProgressData extends SavedData {
 
     public int phase() {
         return phase;
+    }
+
+    public java.util.Set<net.minecraft.resources.ResourceLocation> upgrades() {
+        return java.util.Set.copyOf(upgrades);
+    }
+
+    /** Devuelve false si ya estaba elegida. */
+    public boolean addUpgrade(net.minecraft.resources.ResourceLocation id) {
+        boolean added = upgrades.add(id);
+        if (added)
+            setDirty();
+        return added;
+    }
+
+    /** Solo para pruebas y comandos. */
+    public void removeUpgrade(net.minecraft.resources.ResourceLocation id) {
+        if (upgrades.remove(id))
+            setDirty();
     }
 
     public Map<Integer, Integer> phaseDelivered() {

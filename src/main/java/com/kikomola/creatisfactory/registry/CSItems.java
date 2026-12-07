@@ -50,6 +50,13 @@ public final class CSItems {
             .lang("Precision Gear")
             .register();
 
+    /** Se encuentra en estructuras; el Analizador de cilindros lo convierte en una mejora a elegir. */
+    public static final ItemEntry<Item> MEMORY_CYLINDER = Creatisfactory.REGISTRATE
+            .item("memory_cylinder", Item::new)
+            .properties(p -> p.stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+            .lang("Memory Cylinder")
+            .register();
+
     public static final ItemEntry<EngineersTabletItem> ENGINEERS_TABLET = Creatisfactory.REGISTRATE
             .item("engineers_tablet", EngineersTabletItem::new)
             .properties(p -> p.stacksTo(1))

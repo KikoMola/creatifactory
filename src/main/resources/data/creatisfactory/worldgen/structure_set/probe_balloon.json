@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "creatisfactory:probe_balloon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 518273340,
+    "spacing": 40,
+    "separation": 14
+  }
+}

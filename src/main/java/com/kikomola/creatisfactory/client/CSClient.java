@@ -30,6 +30,7 @@ public final class CSClient {
         @SubscribeEvent
         public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
             Progression.ClientView.set(ProgressSnapshot.EMPTY, Map.of());
+            com.kikomola.creatisfactory.upgrade.Upgrades.ClientView.set(java.util.Set.of());
         }
     }
 

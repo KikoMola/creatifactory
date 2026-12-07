@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creatisfactory:block/centrifugal_governor",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "creatisfactory:block/centrifugal_governor"
+    },
+    "axis=z": {
+      "model": "creatisfactory:block/centrifugal_governor",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

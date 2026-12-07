@@ -1,0 +1,20 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:alt_ball_bearing",
+  "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+      {
+        "tag": "c:ingots/iron"
+      },
+      {
+        "item": "create:sand_paper"
+      }
+    ],
+    "result": {
+      "id": "creatisfactory:ball_bearing",
+      "count": 6
+    }
+  }
+}

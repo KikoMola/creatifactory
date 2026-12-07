@@ -30,7 +30,7 @@ public class FlywheelBlockEntity extends StressBufferBlockEntity {
 
     @Override
     public float getEnergyCapacity() {
-        return CAPACITY;
+        return CAPACITY * com.kikomola.creatisfactory.upgrade.Upgrades.modifier(level, "buffer_capacity");
     }
 
     @Override

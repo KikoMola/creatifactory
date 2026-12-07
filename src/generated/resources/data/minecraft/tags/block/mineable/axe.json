@@ -6,6 +6,8 @@
     "creatisfactory:control_display",
     "creatisfactory:flywheel",
     "creatisfactory:spring_battery",
-    "creatisfactory:priority_clutch"
+    "creatisfactory:priority_clutch",
+    "creatisfactory:cylinder_analyzer",
+    "creatisfactory:centrifugal_governor"
   ]
 }

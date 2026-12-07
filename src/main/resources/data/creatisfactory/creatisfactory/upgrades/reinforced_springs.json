@@ -1,0 +1,14 @@
+{
+  "type": "modifier",
+  "name": {
+    "translate": "creatisfactory.upgrade.reinforced_springs"
+  },
+  "description": {
+    "translate": "creatisfactory.upgrade.reinforced_springs.desc"
+  },
+  "icon": "creatisfactory:spring_battery",
+  "weight": 10,
+  "requires_tier": 2,
+  "modifier": "buffer_capacity",
+  "value": 1.25
+}
