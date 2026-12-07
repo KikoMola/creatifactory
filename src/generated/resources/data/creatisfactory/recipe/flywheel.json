@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "creatisfactory:ball_bearing"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " I ",
+    "BCB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "creatisfactory:flywheel"
+  }
+}

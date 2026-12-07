@@ -5,4 +5,9 @@ public interface IStressBuffer {
     float getStoredEnergy();
 
     float getEnergyCapacity();
+
+    /** Estrés que consume ahora mismo cargando y que soltaría si otra máquina lo necesitara. */
+    default float getElasticStress() {
+        return 0;
+    }
 }

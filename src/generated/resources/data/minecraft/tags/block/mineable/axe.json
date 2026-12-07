@@ -3,6 +3,9 @@
     "creatisfactory:milestone_table",
     "creatisfactory:network_monitor",
     "creatisfactory:storage_sensor",
-    "creatisfactory:control_display"
+    "creatisfactory:control_display",
+    "creatisfactory:flywheel",
+    "creatisfactory:spring_battery",
+    "creatisfactory:priority_clutch"
   ]
 }

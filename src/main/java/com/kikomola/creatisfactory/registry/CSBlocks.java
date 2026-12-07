@@ -4,6 +4,10 @@ import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
 import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlock;
 import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
+import com.kikomola.creatisfactory.content.flywheel.FlywheelBlock;
+import com.kikomola.creatisfactory.content.priorityclutch.PriorityClutchBlock;
+import com.kikomola.creatisfactory.content.springbattery.SpringBatteryBlock;
+import com.simibubi.create.content.kinetics.transmission.GearshiftBlock;
 import com.kikomola.creatisfactory.content.milestone.MilestoneTableBlock;
 import com.kikomola.creatisfactory.content.networkmonitor.NetworkMonitorBlock;
 import com.kikomola.creatisfactory.content.storagesensor.StorageSensorBlock;
@@ -152,6 +156,81 @@ public final class CSBlocks {
             .lang("Control Display")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/control_display")))
+            .build()
+            .register();
+
+    public static final BlockEntry<FlywheelBlock> FLYWHEEL = Creatisfactory.REGISTRATE
+            .block("flywheel", FlywheelBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.STONE).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .transform(DisplaySource.displaySource(CSDisplaySources.SENSOR))
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 0))
+            .blockstate((ctx, prov) -> axisBlock(ctx, prov, "flywheel"))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern(" I ")
+                    .pattern("BCB")
+                    .pattern(" S ")
+                    .define('I', Items.IRON_BLOCK)
+                    .define('B', CSItems.BALL_BEARING)
+                    .define('C', AllBlocks.ANDESITE_CASING)
+                    .define('S', AllBlocks.SHAFT)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Inertia Flywheel")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/flywheel_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<SpringBatteryBlock> SPRING_BATTERY = Creatisfactory.REGISTRATE
+            .block("spring_battery", SpringBatteryBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .transform(DisplaySource.displaySource(CSDisplaySources.SENSOR))
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 0))
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/spring_battery"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                    .pattern("TST")
+                    .pattern("TCT")
+                    .pattern("TST")
+                    .define('T', CSItems.TEMPERED_SPRING)
+                    .define('S', AllBlocks.SHAFT)
+                    .define('C', AllBlocks.BRASS_CASING)
+                    .unlockedBy("has_tempered_spring", RegistrateRecipeProvider.has(CSItems.TEMPERED_SPRING))
+                    .save(prov))
+            .lang("Spring Battery")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/spring_battery_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<PriorityClutchBlock> PRIORITY_CLUTCH = Creatisfactory.REGISTRATE
+            .block("priority_clutch", PriorityClutchBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.PODZOL).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 0))
+            .blockstate((ctx, prov) -> prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
+                Direction.Axis axis = state.getValue(RotatedPillarBlock.AXIS);
+                String model = state.getValue(GearshiftBlock.POWERED) ? "block/priority_clutch_powered" : "block/priority_clutch";
+                return ConfiguredModel.builder()
+                        .modelFile(prov.models().getExistingFile(Creatisfactory.asResource(model)))
+                        .rotationX(axis == Direction.Axis.Y ? 0 : 90)
+                        .rotationY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0)
+                        .build();
+            }))
+            .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get())
+                    .requires(AllBlocks.CLUTCH)
+                    .requires(AllItems.ELECTRON_TUBE)
+                    .requires(CSItems.BALL_BEARING)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Priority Clutch")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/priority_clutch_item")))
             .build()
             .register();
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tempered_spring": {
+      "conditions": {
+        "items": [
+          {
+            "items": "creatisfactory:tempered_spring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "creatisfactory:spring_battery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tempered_spring"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "creatisfactory:spring_battery"
+    ]
+  }
+}

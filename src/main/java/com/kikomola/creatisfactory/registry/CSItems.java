@@ -2,7 +2,11 @@ package com.kikomola.creatisfactory.registry;
 
 import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.tablet.EngineersTabletItem;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 public final class CSItems {
@@ -15,6 +19,35 @@ public final class CSItems {
     public static final ItemEntry<Item> BALL_BEARING = Creatisfactory.REGISTRATE
             .item("ball_bearing", Item::new)
             .lang("Ball Bearing")
+            .register();
+
+    public static final TagKey<Item> STEEL_INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"));
+    public static final TagKey<Item> INGOTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots"));
+
+    public static final ItemEntry<Item> STEEL_INGOT = Creatisfactory.REGISTRATE
+            .item("steel_ingot", Item::new)
+            .tag(STEEL_INGOTS, INGOTS)
+            .lang("Steel Ingot")
+            .register();
+
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_TEMPERED_SPRING = Creatisfactory.REGISTRATE
+            .item("incomplete_tempered_spring", SequencedAssemblyItem::new)
+            .lang("Incomplete Tempered Spring")
+            .register();
+
+    public static final ItemEntry<Item> TEMPERED_SPRING = Creatisfactory.REGISTRATE
+            .item("tempered_spring", Item::new)
+            .lang("Tempered Spring")
+            .register();
+
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_PRECISION_GEAR = Creatisfactory.REGISTRATE
+            .item("incomplete_precision_gear", SequencedAssemblyItem::new)
+            .lang("Incomplete Precision Gear")
+            .register();
+
+    public static final ItemEntry<Item> PRECISION_GEAR = Creatisfactory.REGISTRATE
+            .item("precision_gear", Item::new)
+            .lang("Precision Gear")
             .register();
 
     public static final ItemEntry<EngineersTabletItem> ENGINEERS_TABLET = Creatisfactory.REGISTRATE

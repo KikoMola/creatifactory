@@ -164,6 +164,40 @@ public final class CSLang {
         r.addRawLang("creatisfactory.display_source.sensor",
                 "Sensor Reading");
 
+        // Energía (hito 4)
+        r.addRawLang("block.creatisfactory.flywheel.tooltip.summary",
+                "A small, fast _energy buffer_. Stores spare _stress_ while the network has it and gives it back in peaks or when the source stops.");
+        r.addRawLang("block.creatisfactory.flywheel.tooltip.condition1",
+                "When powered by redstone");
+        r.addRawLang("block.creatisfactory.flywheel.tooltip.behaviour1",
+                "Stops charging and discharging.");
+        r.addRawLang("block.creatisfactory.spring_battery.tooltip.summary",
+                "A big, slow _energy buffer_. _Stack_ up to 8 to multiply its capacity; the needle shows the charge.");
+        r.addRawLang("block.creatisfactory.spring_battery.tooltip.condition1",
+                "When the wind stops");
+        r.addRawLang("block.creatisfactory.spring_battery.tooltip.behaviour1",
+                "Keeps the network turning at its last speed until it runs out.");
+        r.addRawLang("block.creatisfactory.priority_clutch.tooltip.summary",
+                "Cuts off its _branch_ when the network is _overstressed_, so the rest keeps working.");
+        r.addRawLang("block.creatisfactory.priority_clutch.tooltip.condition1",
+                "When there is spare stress again");
+        r.addRawLang("block.creatisfactory.priority_clutch.tooltip.behaviour1",
+                "Reconnects the branch on its own.");
+        r.addRawLang("creatisfactory.buffer.stored",
+                "Stored: %s / %s SU·s (%s)");
+        r.addRawLang("creatisfactory.buffer.charging",
+                "Charging: %s SU");
+        r.addRawLang("creatisfactory.buffer.discharging",
+                "Discharging: %s SU");
+        r.addRawLang("creatisfactory.buffer.idle",
+                "Idle");
+        r.addRawLang("creatisfactory.priority_clutch.connected",
+                "Branch connected");
+        r.addRawLang("creatisfactory.priority_clutch.disconnected",
+                "Branch cut off: network overstressed");
+        r.addRawLang("creatisfactory.priority_clutch.branch",
+                "Branch needs %s SU to reconnect");
+
         // @lang-end
     }
 

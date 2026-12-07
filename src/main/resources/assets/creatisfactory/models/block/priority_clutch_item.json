@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/clutch/item",
+  "textures": {
+    "0": "creatisfactory:block/priority_clutch_off"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

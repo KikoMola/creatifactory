@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "T": {
+      "item": "creatisfactory:tempered_spring"
+    }
+  },
+  "pattern": [
+    "TST",
+    "TCT",
+    "TST"
+  ],
+  "result": {
+    "count": 1,
+    "id": "creatisfactory:spring_battery"
+  }
+}

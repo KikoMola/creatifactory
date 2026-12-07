@@ -123,6 +123,32 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.tablet.empty", "No hay sensores cargados en esta frecuencia. Haz clic derecho en un sensor para enlazar la tablilla a su frecuencia.");
         add("creatisfactory.display_source.sensor", "Lectura del sensor");
 
+        // Energía (hito 4)
+        add("item.creatisfactory.steel_ingot", "Lingote de acero");
+        add("item.creatisfactory.incomplete_tempered_spring", "Muelle templado incompleto");
+        add("item.creatisfactory.tempered_spring", "Muelle templado");
+        add("item.creatisfactory.incomplete_precision_gear", "Engranaje de precisión incompleto");
+        add("item.creatisfactory.precision_gear", "Engranaje de precisión");
+        add("block.creatisfactory.flywheel", "Volante de inercia");
+        add("block.creatisfactory.flywheel.tooltip.summary", "Un _almacén de energía_ pequeño y rápido. Guarda el _estrés_ sobrante de la red y lo devuelve en los picos o cuando se para la fuente.");
+        add("block.creatisfactory.flywheel.tooltip.condition1", "Con señal de redstone");
+        add("block.creatisfactory.flywheel.tooltip.behaviour1", "Deja de cargar y de descargar.");
+        add("block.creatisfactory.spring_battery", "Batería de muelle");
+        add("block.creatisfactory.spring_battery.tooltip.summary", "Un _almacén de energía_ grande y lento. _Apila_ hasta 8 para multiplicar su capacidad; la aguja marca la carga.");
+        add("block.creatisfactory.spring_battery.tooltip.condition1", "Cuando para el viento");
+        add("block.creatisfactory.spring_battery.tooltip.behaviour1", "Mantiene la red girando a su última velocidad hasta que se agota.");
+        add("block.creatisfactory.priority_clutch", "Embrague de prioridad");
+        add("block.creatisfactory.priority_clutch.tooltip.summary", "Corta su _rama_ cuando la red se _sobrecarga_, para que el resto siga funcionando.");
+        add("block.creatisfactory.priority_clutch.tooltip.condition1", "Cuando vuelve a sobrar fuerza");
+        add("block.creatisfactory.priority_clutch.tooltip.behaviour1", "Reconecta la rama solo.");
+        add("creatisfactory.buffer.stored", "Almacenado: %s / %s SU·s (%s)");
+        add("creatisfactory.buffer.charging", "Cargando: %s SU");
+        add("creatisfactory.buffer.discharging", "Descargando: %s SU");
+        add("creatisfactory.buffer.idle", "En espera");
+        add("creatisfactory.priority_clutch.connected", "Rama conectada");
+        add("creatisfactory.priority_clutch.disconnected", "Rama cortada: red sobrecargada");
+        add("creatisfactory.priority_clutch.branch", "La rama necesita %s SU para reconectarse");
+
         // @lang-end
     }
 }

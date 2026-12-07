@@ -1,0 +1,61 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:ingots/steel"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "creatisfactory:tempered_spring"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_tempered_spring"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_tempered_spring"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_tempered_spring"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_tempered_spring"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_tempered_spring"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_tempered_spring"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creatisfactory:incomplete_tempered_spring"
+  }
+}

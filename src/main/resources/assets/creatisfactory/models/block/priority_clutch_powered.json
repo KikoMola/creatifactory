@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/gearshift/block",
+  "textures": {
+    "0": "creatisfactory:block/priority_clutch_on",
+    "particle": "creatisfactory:block/priority_clutch_on"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

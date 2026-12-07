@@ -18,6 +18,13 @@ import com.kikomola.creatisfactory.content.networkmonitor.NetworkMonitorRenderer
 import com.kikomola.creatisfactory.content.storagesensor.StorageSensorBlockEntity;
 import com.kikomola.creatisfactory.content.storagesensor.StorageSensorRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.kikomola.creatisfactory.content.flywheel.FlywheelBlockEntity;
+import com.kikomola.creatisfactory.content.flywheel.FlywheelRenderer;
+import com.kikomola.creatisfactory.content.priorityclutch.PriorityClutchBlockEntity;
+import com.kikomola.creatisfactory.content.springbattery.SpringBatteryBlockEntity;
+import com.kikomola.creatisfactory.content.springbattery.SpringBatteryRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -56,6 +63,27 @@ public final class CSBlockEntities {
             .blockEntity("control_display", ControlDisplayBlockEntity::new)
             .validBlocks(CSBlocks.CONTROL_DISPLAY)
             .renderer(() -> ControlDisplayRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<FlywheelBlockEntity> FLYWHEEL = Creatisfactory.REGISTRATE
+            .blockEntity("flywheel", FlywheelBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(CSBlocks.FLYWHEEL)
+            .renderer(() -> FlywheelRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<SpringBatteryBlockEntity> SPRING_BATTERY = Creatisfactory.REGISTRATE
+            .blockEntity("spring_battery", SpringBatteryBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(CSBlocks.SPRING_BATTERY)
+            .renderer(() -> SpringBatteryRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<PriorityClutchBlockEntity> PRIORITY_CLUTCH = Creatisfactory.REGISTRATE
+            .blockEntity("priority_clutch", PriorityClutchBlockEntity::new)
+            .visual(() -> SplitShaftVisual::new, false)
+            .validBlocks(CSBlocks.PRIORITY_CLUTCH)
+            .renderer(() -> SplitShaftRenderer::new)
             .register();
 
     public static void register(IEventBus modEventBus) {
