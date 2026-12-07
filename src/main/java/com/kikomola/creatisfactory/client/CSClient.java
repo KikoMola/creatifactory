@@ -22,6 +22,12 @@ public final class CSClient {
         public static void onClientSetup(FMLClientSetupEvent event) {
             PonderIndex.addPlugin(new CSPonderPlugin());
         }
+
+        @SubscribeEvent
+        public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+            event.registerEntityRenderer(com.kikomola.creatisfactory.registry.CSEntities.METEOR.get(),
+                    com.kikomola.creatisfactory.content.meteor.MeteorRenderer::new);
+        }
     }
 
     @EventBusSubscriber(modid = Creatisfactory.ID, value = Dist.CLIENT)

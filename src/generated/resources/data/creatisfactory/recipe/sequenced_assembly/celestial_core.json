@@ -1,0 +1,96 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "creatisfactory:celestial_alloy"
+  },
+  "loops": 6,
+  "results": [
+    {
+      "id": "creatisfactory:celestial_core"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_celestial_core"
+        },
+        {
+          "item": "creatisfactory:celestial_alloy"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_celestial_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_celestial_core"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_celestial_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_celestial_core"
+        },
+        {
+          "item": "creatisfactory:punched_card"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_celestial_core"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_celestial_core"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "minecraft:lava"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_celestial_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_celestial_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_celestial_core"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creatisfactory:incomplete_celestial_core"
+  }
+}

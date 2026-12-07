@@ -1,0 +1,28 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:astrolabe_complete",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+      "AAA",
+      "ATA",
+      "ACA"
+    ],
+    "key": {
+      "A": {
+        "item": "creatisfactory:celestial_alloy"
+      },
+      "C": {
+        "item": "creatisfactory:celestial_core"
+      },
+      "T": {
+        "item": "create:fluid_tank"
+      }
+    },
+    "result": {
+      "id": "create:creative_fluid_tank",
+      "count": 1
+    }
+  }
+}

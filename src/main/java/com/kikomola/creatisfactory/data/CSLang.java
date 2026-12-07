@@ -306,6 +306,62 @@ public final class CSLang {
         r.addRawLang("creatisfactory.astrolabe.phase.4.desc",
                 "Light the Celestial Core and finish the Great Astrolabe.");
 
+        // Meteoritos y final (hito 7)
+        r.addRawLang("block.creatisfactory.meteorite_fragment.tooltip.summary",
+                "Left behind by a _meteor_. Mine it with an _iron pickaxe_ or better for _Meteoric Iron_.");
+        r.addRawLang("block.creatisfactory.meteor_detector.tooltip.summary",
+                "Watches the sky once the Astrolabe has its _telescope_. Shows the _countdown_ and _distance_ to the next impact.");
+        r.addRawLang("block.creatisfactory.meteor_detector.tooltip.condition1",
+                "While a meteor is incoming");
+        r.addRawLang("block.creatisfactory.meteor_detector.tooltip.behaviour1",
+                "Emits _redstone_. R-click it for the exact coordinates.");
+        r.addRawLang("item.creatisfactory.celestial_core.tooltip.summary",
+                "The heart of a star, forged by hand. Deliver it to the _Astrolabe Terminal_ to light the Great Astrolabe.");
+        r.addRawLang("entity.creatisfactory.meteor",
+                "Meteor");
+        r.addRawLang("creatisfactory.meteor.warning",
+                "The Astrolabe's telescope has spotted a meteor heading this way!");
+        r.addRawLang("creatisfactory.meteor_detector.inactive",
+                "The sky is quiet. Meteors start after the Optics phase.");
+        r.addRawLang("creatisfactory.meteor_detector.quiet",
+                "No meteor in sight right now.");
+        r.addRawLang("creatisfactory.meteor_detector.incoming",
+                "Meteor incoming at %s %s %s (%s m away) in %s");
+        r.addRawLang("creatisfactory.ending.title",
+                "The Great Astrolabe");
+        r.addRawLang("creatisfactory.ending.subtitle",
+                "The core is lit. The sky answers.");
+        r.addRawLang("creatisfactory.ending.creative",
+                "Creative-tier recipes unlocked: creative motor, tank and crate.");
+        r.addRawLang("creatisfactory.credits.0",
+                "Create: Creatisfactory");
+        r.addRawLang("creatisfactory.credits.1",
+                "The factory hummed for the last time before dawn.");
+        r.addRawLang("creatisfactory.credits.2",
+                "Belts counted, springs wound, cylinders remembered.");
+        r.addRawLang("creatisfactory.credits.3",
+                "And at the top of it all, the Great Astrolabe turned its rings towards the sky.");
+        r.addRawLang("creatisfactory.credits.4",
+                "— Design and code —");
+        r.addRawLang("creatisfactory.credits.5",
+                "Kiko");
+        r.addRawLang("creatisfactory.credits.6",
+                "— Built on —");
+        r.addRawLang("creatisfactory.credits.7",
+                "Create, by the Creators of Create");
+        r.addRawLang("creatisfactory.credits.8",
+                "NeoForge and Registrate");
+        r.addRawLang("creatisfactory.credits.9",
+                "— Thanks to —");
+        r.addRawLang("creatisfactory.credits.10",
+                "Everyone who ever built a factory just to watch it run.");
+        r.addRawLang("creatisfactory.credits.11",
+                "The world is still yours. Keep building.");
+        r.addRawLang("creatisfactory.credits.12",
+                "");
+        r.addRawLang("creatisfactory.credits.13",
+                "Thank you for playing.");
+
         // @lang-end
     }
 

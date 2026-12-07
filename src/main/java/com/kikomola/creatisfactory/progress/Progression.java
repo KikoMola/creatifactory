@@ -24,7 +24,7 @@ public final class Progression {
     /** Estado actual en el servidor. */
     public static ProgressSnapshot snapshot(MinecraftServer server) {
         ProgressData data = ProgressData.get(server);
-        return new ProgressSnapshot(TierManager.tiers(), data.currentTier, data.phase, data.delivered);
+        return new ProgressSnapshot(scaledTiers(), data.currentTier, data.phase, data.delivered);
     }
 
     /** Estado visto desde un nivel: el del servidor o la copia sincronizada del cliente. */
@@ -35,6 +35,8 @@ public final class Progression {
     }
 
     public static boolean isLocked(@Nullable Level level, Item item) {
+        if (!configBool(com.kikomola.creatisfactory.CSConfig.LOCK_UNREACHED_TIERS, true))
+            return false;
         return view(level).isLocked(item);
     }
 
@@ -94,10 +96,49 @@ public final class Progression {
                     "creatisfactory.progress.needs_phase", next.requiresPhase()).withStyle(ChatFormatting.YELLOW), false);
     }
 
+    /** Multiplicador de cantidades de la configuración (1 si aún no se ha cargado). */
+    public static double deliveryMultiplier() {
+        try {
+            return com.kikomola.creatisfactory.CSConfig.DELIVERY_MULTIPLIER.get();
+        } catch (IllegalStateException e) {
+            return 1;
+        }
+    }
+
+    static boolean configBool(net.neoforged.neoforge.common.ModConfigSpec.BooleanValue value, boolean fallback) {
+        try {
+            return value.get();
+        } catch (IllegalStateException e) {
+            return fallback;
+        }
+    }
+
+    private static java.util.List<TierDefinition.Delivery> scale(java.util.List<TierDefinition.Delivery> deliveries) {
+        double m = deliveryMultiplier();
+        if (m == 1)
+            return deliveries;
+        return deliveries.stream().map(d -> new TierDefinition.Delivery(d.ingredient(),
+                (int) Math.max(1, Math.round(d.count() * m)))).toList();
+    }
+
+    public static java.util.List<TierDefinition> scaledTiers() {
+        if (deliveryMultiplier() == 1)
+            return TierManager.tiers();
+        return TierManager.tiers().stream().map(t -> new TierDefinition(t.tier(), t.name(), t.requiresPhase(),
+                scale(t.deliveries()), t.unlocks())).toList();
+    }
+
+    public static java.util.List<PhaseDefinition> scaledPhases() {
+        if (deliveryMultiplier() == 1)
+            return PhaseManager.phases();
+        return PhaseManager.phases().stream().map(p -> new PhaseDefinition(p.phase(), p.name(), p.description(),
+                p.requiresTier(), scale(p.deliveries()))).toList();
+    }
+
     /** Fases del Astrolabio vistas desde el servidor. */
     public static PhaseView phases(MinecraftServer server) {
         ProgressData data = ProgressData.get(server);
-        return new PhaseView(data.phase, data.currentTier, PhaseManager.phases(), Map.copyOf(data.phaseDelivered));
+        return new PhaseView(data.phase, data.currentTier, scaledPhases(), Map.copyOf(data.phaseDelivered));
     }
 
     /** Fases vistas desde un nivel: las del servidor o la copia del cliente. */
@@ -171,13 +212,13 @@ public final class Progression {
         if (!syncPending)
             return;
         syncPending = false;
-        com.kikomola.creatisfactory.network.CSPackets.sendToAll(server, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), PhaseManager.phases()));
+        com.kikomola.creatisfactory.network.CSPackets.sendToAll(server, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), scaledPhases()));
     }
 
     public static void syncTo(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server != null) {
-            com.kikomola.creatisfactory.network.CSPackets.send(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), PhaseManager.phases()));
+            com.kikomola.creatisfactory.network.CSPackets.send(player, new ProgressPayload(snapshot(server), ProgressData.get(server).phaseDelivered(), scaledPhases()));
             com.kikomola.creatisfactory.upgrade.Upgrades.syncTo(player);
         }
     }

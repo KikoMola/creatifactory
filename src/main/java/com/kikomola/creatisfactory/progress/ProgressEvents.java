@@ -92,6 +92,19 @@ public final class ProgressEvents {
                                     Progression.setTier(ctx.getSource().getServer(), IntegerArgumentType.getInteger(ctx, "tier"));
                                     return showProgress(ctx.getSource());
                                 }))))
+                .then(Commands.literal("meteor").requires(s -> s.hasPermission(2))
+                        .executes(ctx -> {
+                            // Lanza un meteorito a 20 bloques delante del jugador (o de donde se ejecute)
+                            net.minecraft.server.level.ServerLevel level = ctx.getSource().getLevel();
+                            net.minecraft.world.phys.Vec3 look = ctx.getSource().getRotation() == null ? net.minecraft.world.phys.Vec3.ZERO
+                                    : net.minecraft.world.phys.Vec3.directionFromRotation(0, ctx.getSource().getRotation().y);
+                            net.minecraft.world.phys.Vec3 at = ctx.getSource().getPosition().add(look.scale(20));
+                            int x = net.minecraft.util.Mth.floor(at.x), z = net.minecraft.util.Mth.floor(at.z);
+                            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+                            com.kikomola.creatisfactory.content.meteor.Meteors.launch(level, new net.minecraft.core.BlockPos(x, y, z));
+                            ctx.getSource().sendSuccess(() -> Component.literal("Meteor -> " + x + " " + y + " " + z), true);
+                            return 1;
+                        }))
                 .then(Commands.literal("phase").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("set").then(Commands.argument("phase", IntegerArgumentType.integer(0, 4))
                                 .executes(ctx -> {

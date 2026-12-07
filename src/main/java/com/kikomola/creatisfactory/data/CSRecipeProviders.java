@@ -69,6 +69,14 @@ public final class CSRecipeProviders {
                 .output(CSItems.OPTICAL_GLASS.get(), 2)
                 .requiresHeat(HeatCondition.HEATED));
 
+        GeneratedRecipe CELESTIAL_ALLOY = create("celestial_alloy", b -> b
+                .require(CSItems.METEORIC_IRON.get())
+                .require(CSItems.METEORIC_IRON.get())
+                .require(Items.GOLD_INGOT)
+                .require(Items.AMETHYST_SHARD)
+                .output(CSItems.CELESTIAL_ALLOY.get())
+                .requiresHeat(HeatCondition.SUPERHEATED));
+
         Mixing(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
             super(output, lookup, Creatisfactory.ID);
         }
@@ -104,6 +112,18 @@ public final class CSRecipeProviders {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.POLISHED_LENS.get()))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(com.simibubi.create.AllItems.BRASS_SHEET.get()))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.PRECISION_GEAR.get()))
+                .addStep(PressingRecipe::new, rb -> rb));
+
+        /** El núcleo que enciende el Astrolabio. */
+        GeneratedRecipe CELESTIAL_CORE = create("celestial_core", b -> b
+                .require(CSItems.CELESTIAL_ALLOY.get())
+                .transitionTo(CSItems.INCOMPLETE_CELESTIAL_CORE.get())
+                .addOutput(CSItems.CELESTIAL_CORE.get(), 1)
+                .loops(6)
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.CELESTIAL_ALLOY.get()))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(com.simibubi.create.AllItems.PRECISION_MECHANISM.get()))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.PUNCHED_CARD.get()))
+                .addStep(FillingRecipe::new, rb -> rb.require(Fluids.LAVA, 250))
                 .addStep(PressingRecipe::new, rb -> rb));
 
         Assembly(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {

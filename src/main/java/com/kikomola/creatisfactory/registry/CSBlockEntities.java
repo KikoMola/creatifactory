@@ -31,6 +31,8 @@ import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEnti
 import com.kikomola.creatisfactory.content.astrolabe.AstrolabeRenderer;
 import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlockEntity;
 import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlockEntity;
+import com.kikomola.creatisfactory.content.meteor.MeteorDetectorBlockEntity;
+import com.kikomola.creatisfactory.content.meteor.MeteorDetectorRenderer;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -117,6 +119,12 @@ public final class CSBlockEntities {
             .visual(() -> SingleAxisRotatingVisual::shaft, true)
             .validBlocks(CSBlocks.CARD_PUNCH)
             .renderer(() -> com.simibubi.create.content.kinetics.base.ShaftRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<MeteorDetectorBlockEntity> METEOR_DETECTOR = Creatisfactory.REGISTRATE
+            .blockEntity("meteor_detector", MeteorDetectorBlockEntity::new)
+            .validBlocks(CSBlocks.METEOR_DETECTOR)
+            .renderer(() -> MeteorDetectorRenderer::new)
             .register();
 
     public static void register(IEventBus modEventBus) {

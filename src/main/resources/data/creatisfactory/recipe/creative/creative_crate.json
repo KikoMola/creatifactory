@@ -1,0 +1,28 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:astrolabe_complete",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+      "AAA",
+      "AVA",
+      "ACA"
+    ],
+    "key": {
+      "A": {
+        "item": "creatisfactory:celestial_alloy"
+      },
+      "C": {
+        "item": "creatisfactory:celestial_core"
+      },
+      "V": {
+        "item": "create:item_vault"
+      }
+    },
+    "result": {
+      "id": "create:creative_crate",
+      "count": 1
+    }
+  }
+}

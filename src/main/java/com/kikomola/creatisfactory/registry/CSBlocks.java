@@ -6,6 +6,7 @@ import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlock;
 import com.kikomola.creatisfactory.content.analyzer.CylinderAnalyzerBlock;
 import com.kikomola.creatisfactory.content.astrolabe.AstrolabeTerminalBlock;
 import com.kikomola.creatisfactory.content.cardpunch.CardPunchBlock;
+import com.kikomola.creatisfactory.content.meteor.MeteorDetectorBlock;
 import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlock;
 import com.kikomola.creatisfactory.content.governor.CentrifugalGovernorBlockEntity;
@@ -337,6 +338,49 @@ public final class CSBlocks {
             .lang("Card Punch")
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/card_punch")))
+            .build()
+            .register();
+
+    /** Lo que deja un meteorito en el fondo del cráter: suelta 1-3 de hierro meteórico (fortuna y toque de seda). */
+    public static final BlockEntry<Block> METEORITE_FRAGMENT = Creatisfactory.REGISTRATE
+            .block("meteorite_fragment", Block::new)
+            .initialProperties(() -> net.minecraft.world.level.block.Blocks.ANCIENT_DEBRIS)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(5, 9).lightLevel(s -> 3).requiresCorrectToolForDrops())
+            .transform(TagGen.pickaxeOnly())
+            .tag(net.minecraft.tags.BlockTags.NEEDS_IRON_TOOL)
+            .loot((lt, b) -> lt.add(b, lt.createSilkTouchDispatchTable(b, lt.applyExplosionDecay(b,
+                    net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(CSItems.METEORIC_IRON.get())
+                            .apply(net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount(
+                                    net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1, 3)))
+                            .apply(net.minecraft.world.level.storage.loot.functions.ApplyBonusCount.addOreBonusCount(
+                                    lt.getRegistries().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                                            .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE)))))))
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/meteorite_fragment"))))
+            .lang("Meteorite Fragment")
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<MeteorDetectorBlock> METEOR_DETECTOR = Creatisfactory.REGISTRATE
+            .block("meteor_detector", MeteorDetectorBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).lightLevel(s -> 4))
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/meteor_detector"))))
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ctx.get())
+                    .pattern(" L ")
+                    .pattern("BCB")
+                    .pattern("BRB")
+                    .define('L', CSItems.POLISHED_LENS)
+                    .define('C', Items.COMPASS)
+                    .define('R', Items.REDSTONE)
+                    .define('B', AllBlocks.BRASS_CASING)
+                    .unlockedBy("has_polished_lens", RegistrateRecipeProvider.has(CSItems.POLISHED_LENS))
+                    .save(prov))
+            .lang("Meteor Detector")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/meteor_detector")))
             .build()
             .register();
 

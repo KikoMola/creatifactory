@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "creatisfactory:meteoric_iron"
+    },
+    {
+      "item": "creatisfactory:meteoric_iron"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "results": [
+    {
+      "id": "creatisfactory:celestial_alloy"
+    }
+  ]
+}

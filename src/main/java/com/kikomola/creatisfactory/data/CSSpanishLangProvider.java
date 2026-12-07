@@ -215,6 +215,41 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.astrolabe.phase.4", "Ignición");
         add("creatisfactory.astrolabe.phase.4.desc", "Enciende el Núcleo celeste y termina el Gran Astrolabio.");
 
+        // Meteoritos y final (hito 7)
+        add("block.creatisfactory.meteorite_fragment", "Fragmento de meteorito");
+        add("block.creatisfactory.meteorite_fragment.tooltip.summary", "Lo deja un _meteorito_ al caer. Pícalo con un _pico de hierro_ o mejor para sacar _Hierro meteórico_.");
+        add("block.creatisfactory.meteor_detector", "Detector de meteoritos");
+        add("block.creatisfactory.meteor_detector.tooltip.summary", "Vigila el cielo cuando el Astrolabio tiene _telescopio_. Muestra la _cuenta atrás_ y la _distancia_ al próximo impacto.");
+        add("block.creatisfactory.meteor_detector.tooltip.condition1", "Mientras se acerca un meteorito");
+        add("block.creatisfactory.meteor_detector.tooltip.behaviour1", "Emite _redstone_. Clic derecho para ver las coordenadas exactas.");
+        add("item.creatisfactory.meteoric_iron", "Hierro meteórico");
+        add("item.creatisfactory.celestial_alloy", "Aleación celeste");
+        add("item.creatisfactory.incomplete_celestial_core", "Núcleo celeste incompleto");
+        add("item.creatisfactory.celestial_core", "Núcleo celeste");
+        add("item.creatisfactory.celestial_core.tooltip.summary", "El corazón de una estrella, forjado a mano. Entrégalo en la _Terminal del Astrolabio_ para encender el Gran Astrolabio.");
+        add("entity.creatisfactory.meteor", "Meteorito");
+        add("creatisfactory.meteor.warning", "¡El telescopio del Astrolabio ha visto un meteorito que viene hacia aquí!");
+        add("creatisfactory.meteor_detector.inactive", "El cielo está en calma. Los meteoritos empiezan tras la fase de Óptica.");
+        add("creatisfactory.meteor_detector.quiet", "Ahora mismo no se ve ningún meteorito.");
+        add("creatisfactory.meteor_detector.incoming", "Meteorito en camino a %s %s %s (a %s m) dentro de %s");
+        add("creatisfactory.ending.title", "El Gran Astrolabio");
+        add("creatisfactory.ending.subtitle", "El núcleo está encendido. El cielo responde.");
+        add("creatisfactory.ending.creative", "Recetas de tier creativo desbloqueadas: motor, depósito y cajón creativos.");
+        add("creatisfactory.credits.0", "Create: Creatisfactory");
+        add("creatisfactory.credits.1", "La fábrica zumbó por última vez antes del amanecer.");
+        add("creatisfactory.credits.2", "Cintas contadas, muelles tensados, cilindros recordados.");
+        add("creatisfactory.credits.3", "Y en lo más alto, el Gran Astrolabio giró sus anillos hacia el cielo.");
+        add("creatisfactory.credits.4", "— Diseño y código —");
+        add("creatisfactory.credits.5", "Kiko");
+        add("creatisfactory.credits.6", "— Hecho sobre —");
+        add("creatisfactory.credits.7", "Create, de los Creators of Create");
+        add("creatisfactory.credits.8", "NeoForge y Registrate");
+        add("creatisfactory.credits.9", "— Gracias a —");
+        add("creatisfactory.credits.10", "Todos los que alguna vez construyeron una fábrica solo para verla funcionar.");
+        add("creatisfactory.credits.11", "El mundo sigue siendo tuyo. Sigue construyendo.");
+        add("creatisfactory.credits.12", "");
+        add("creatisfactory.credits.13", "Gracias por jugar.");
+
         // @lang-end
     }
 }

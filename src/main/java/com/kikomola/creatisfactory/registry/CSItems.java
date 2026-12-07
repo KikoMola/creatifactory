@@ -83,6 +83,28 @@ public final class CSItems {
             .lang("Main Lens")
             .register();
 
+    public static final ItemEntry<Item> METEORIC_IRON = Creatisfactory.REGISTRATE
+            .item("meteoric_iron", Item::new)
+            .lang("Meteoric Iron")
+            .register();
+
+    public static final ItemEntry<Item> CELESTIAL_ALLOY = Creatisfactory.REGISTRATE
+            .item("celestial_alloy", Item::new)
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+            .lang("Celestial Alloy")
+            .register();
+
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_CELESTIAL_CORE = Creatisfactory.REGISTRATE
+            .item("incomplete_celestial_core", SequencedAssemblyItem::new)
+            .lang("Incomplete Celestial Core")
+            .register();
+
+    public static final ItemEntry<Item> CELESTIAL_CORE = Creatisfactory.REGISTRATE
+            .item("celestial_core", Item::new)
+            .properties(p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant())
+            .lang("Celestial Core")
+            .register();
+
     public static final ItemEntry<EngineersTabletItem> ENGINEERS_TABLET = Creatisfactory.REGISTRATE
             .item("engineers_tablet", EngineersTabletItem::new)
             .properties(p -> p.stacksTo(1))
