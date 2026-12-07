@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "creatisfactory:ball_bearing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "creatisfactory:storage_sensor"
+  }
+}

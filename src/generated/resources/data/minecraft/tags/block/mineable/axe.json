@@ -1,5 +1,8 @@
 {
   "values": [
-    "creatisfactory:milestone_table"
+    "creatisfactory:milestone_table",
+    "creatisfactory:network_monitor",
+    "creatisfactory:storage_sensor",
+    "creatisfactory:control_display"
   ]
 }

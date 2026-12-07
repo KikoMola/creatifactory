@@ -14,6 +14,8 @@ public final class CSPackets {
     private static void onRegister(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(ProgressPayload.TYPE, ProgressPayload.STREAM_CODEC, ProgressPayload::handle);
+        registrar.playToServer(TabletPayloads.Request.TYPE, TabletPayloads.Request.STREAM_CODEC, TabletPayloads.Request::handle);
+        registrar.playToClient(TabletPayloads.Readings.TYPE, TabletPayloads.Readings.STREAM_CODEC, TabletPayloads.Readings::handle);
     }
 
     private CSPackets() {

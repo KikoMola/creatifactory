@@ -9,6 +9,15 @@ import net.minecraft.core.Direction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlockEntity;
+import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayRenderer;
+import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlockEntity;
+import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterRenderer;
+import com.kikomola.creatisfactory.content.networkmonitor.NetworkMonitorBlockEntity;
+import com.kikomola.creatisfactory.content.networkmonitor.NetworkMonitorRenderer;
+import com.kikomola.creatisfactory.content.storagesensor.StorageSensorBlockEntity;
+import com.kikomola.creatisfactory.content.storagesensor.StorageSensorRenderer;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public final class CSBlockEntities {
@@ -22,6 +31,31 @@ public final class CSBlockEntities {
             .blockEntity("milestone_table", MilestoneTableBlockEntity::new)
             .validBlocks(CSBlocks.MILESTONE_TABLE)
             .renderer(() -> MilestoneTableRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<FluidMeterBlockEntity> FLUID_METER = Creatisfactory.REGISTRATE
+            .blockEntity("fluid_meter", FluidMeterBlockEntity::new)
+            .validBlocks(CSBlocks.FLUID_METER)
+            .renderer(() -> FluidMeterRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<NetworkMonitorBlockEntity> NETWORK_MONITOR = Creatisfactory.REGISTRATE
+            .blockEntity("network_monitor", NetworkMonitorBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(CSBlocks.NETWORK_MONITOR)
+            .renderer(() -> NetworkMonitorRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<StorageSensorBlockEntity> STORAGE_SENSOR = Creatisfactory.REGISTRATE
+            .blockEntity("storage_sensor", StorageSensorBlockEntity::new)
+            .validBlocks(CSBlocks.STORAGE_SENSOR)
+            .renderer(() -> StorageSensorRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<ControlDisplayBlockEntity> CONTROL_DISPLAY = Creatisfactory.REGISTRATE
+            .blockEntity("control_display", ControlDisplayBlockEntity::new)
+            .validBlocks(CSBlocks.CONTROL_DISPLAY)
+            .renderer(() -> ControlDisplayRenderer::new)
             .register();
 
     public static void register(IEventBus modEventBus) {

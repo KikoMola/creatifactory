@@ -94,6 +94,76 @@ public final class CSLang {
                 "Next: tier %s, %s");
 
 
+        // Monitorización (hito 3)
+        r.addRawLang("block.creatisfactory.fluid_meter.tooltip.summary",
+                "A straight _pipe_ section that measures how much _fluid per minute_ flows through it.");
+        r.addRawLang("block.creatisfactory.fluid_meter.tooltip.condition1",
+                "With a frequency");
+        r.addRawLang("block.creatisfactory.fluid_meter.tooltip.behaviour1",
+                "Sends its reading to _Control Displays_ and _Engineer's Tablets_ on the same frequency.");
+        r.addRawLang("block.creatisfactory.network_monitor.tooltip.summary",
+                "Sits on a _shaft_ and reads the whole _kinetic network_: capacity, usage and the biggest consumers.");
+        r.addRawLang("block.creatisfactory.network_monitor.tooltip.condition1",
+                "When the network is overstressed");
+        r.addRawLang("block.creatisfactory.network_monitor.tooltip.behaviour1",
+                "Raises an _alert_ on its frequency.");
+        r.addRawLang("block.creatisfactory.storage_sensor.tooltip.summary",
+                "Attach it to a _vault_, _tank_, chest or _Stock Keeper_ to read how much it holds.");
+        r.addRawLang("block.creatisfactory.storage_sensor.tooltip.condition1",
+                "Below its threshold or when full");
+        r.addRawLang("block.creatisfactory.storage_sensor.tooltip.behaviour1",
+                "Emits _redstone_ and raises an _alert_ on its frequency. The _filter_ slot counts only one item.");
+        r.addRawLang("block.creatisfactory.control_display.tooltip.summary",
+                "Wall panels that join into a big screen showing every _sensor_ on their frequencies, with _10 minutes of history_.");
+        r.addRawLang("block.creatisfactory.control_display.tooltip.condition1",
+                "When a sensor raises an alert");
+        r.addRawLang("block.creatisfactory.control_display.tooltip.behaviour1",
+                "Marks it in _red_ and emits a _redstone_ signal.");
+        r.addRawLang("item.creatisfactory.engineers_tablet.tooltip.summary",
+                "Shows the _sensors_ of a frequency wherever you are.");
+        r.addRawLang("item.creatisfactory.engineers_tablet.tooltip.condition1",
+                "R-click on a sensor or display");
+        r.addRawLang("item.creatisfactory.engineers_tablet.tooltip.behaviour1",
+                "Copies its _frequency_. R-click in the air to open the readings.");
+        r.addRawLang("creatisfactory.fluid_meter.goggles.flow",
+                "Flow: %s mB/min");
+        r.addRawLang("creatisfactory.sensor.alert.stopped",
+                "Alert: the flow has stopped");
+        r.addRawLang("creatisfactory.sensor.alert.overstressed",
+                "Alert: the network is overstressed");
+        r.addRawLang("creatisfactory.sensor.alert.full",
+                "Alert: storage is full");
+        r.addRawLang("creatisfactory.sensor.alert.low",
+                "Alert: below the threshold");
+        r.addRawLang("creatisfactory.network_monitor.label",
+                "Kinetic network");
+        r.addRawLang("creatisfactory.network_monitor.usage",
+                "Stress: %s / %s SU (%s)");
+        r.addRawLang("creatisfactory.network_monitor.stored",
+                "Stored: %s / %s SU·s");
+        r.addRawLang("creatisfactory.network_monitor.top",
+                "Biggest consumers:");
+        r.addRawLang("creatisfactory.storage_sensor.threshold",
+                "Alert below (% full)");
+        r.addRawLang("creatisfactory.storage_sensor.no_target",
+                "Nothing to read behind it");
+        r.addRawLang("creatisfactory.control_display.empty",
+                "No sensors on its frequencies");
+        r.addRawLang("creatisfactory.control_display.title",
+                "%s sensors");
+        r.addRawLang("creatisfactory.tablet.linked",
+                "Tablet linked to this frequency");
+        r.addRawLang("creatisfactory.tablet.unlinked",
+                "R-click a sensor to link it");
+        r.addRawLang("creatisfactory.tablet.frequency",
+                "Frequency: %s + %s");
+        r.addRawLang("creatisfactory.tablet.loading",
+                "Reading sensors...");
+        r.addRawLang("creatisfactory.tablet.empty",
+                "No loaded sensors on this frequency. R-click a sensor to link the tablet to its frequency.");
+        r.addRawLang("creatisfactory.display_source.sensor",
+                "Sensor Reading");
+
         // @lang-end
     }
 

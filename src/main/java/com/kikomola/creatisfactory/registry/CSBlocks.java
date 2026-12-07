@@ -2,7 +2,16 @@ package com.kikomola.creatisfactory.registry;
 
 import com.kikomola.creatisfactory.Creatisfactory;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
+import com.kikomola.creatisfactory.content.controldisplay.ControlDisplayBlock;
+import com.kikomola.creatisfactory.content.fluidmeter.FluidMeterBlock;
 import com.kikomola.creatisfactory.content.milestone.MilestoneTableBlock;
+import com.kikomola.creatisfactory.content.networkmonitor.NetworkMonitorBlock;
+import com.kikomola.creatisfactory.content.storagesensor.StorageSensorBlock;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.world.item.Items;
 import com.simibubi.create.AllBlocks;
@@ -63,6 +72,100 @@ public final class CSBlocks {
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/milestone_table")))
             .build()
             .register();
+
+    public static final BlockEntry<FluidMeterBlock> FLUID_METER = Creatisfactory.REGISTRATE
+            .block("fluid_meter", FluidMeterBlock::new)
+            .initialProperties(SharedProperties::copperMetal)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .transform(DisplaySource.displaySource(CSDisplaySources.SENSOR))
+            .blockstate((ctx, prov) -> axisBlock(ctx, prov, "fluid_meter"))
+            .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get())
+                    .requires(AllBlocks.FLUID_PIPE)
+                    .requires(AllBlocks.COPPER_CASING)
+                    .requires(CSItems.BALL_BEARING)
+                    .requires(AllItems.ELECTRON_TUBE)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Fluid Meter")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/fluid_meter")))
+            .build()
+            .register();
+
+    public static final BlockEntry<NetworkMonitorBlock> NETWORK_MONITOR = Creatisfactory.REGISTRATE
+            .block("network_monitor", NetworkMonitorBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .transform(DisplaySource.displaySource(CSDisplaySources.SENSOR))
+            .onRegister(b -> BlockStressValues.IMPACTS.register(b, () -> 0))
+            .blockstate((ctx, prov) -> axisBlock(ctx, prov, "network_monitor"))
+            .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get())
+                    .requires(AllBlocks.BRASS_CASING)
+                    .requires(AllBlocks.SHAFT)
+                    .requires(CSItems.BALL_BEARING)
+                    .requires(AllItems.ELECTRON_TUBE)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Network Monitor")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/network_monitor_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<StorageSensorBlock> STORAGE_SENSOR = Creatisfactory.REGISTRATE
+            .block("storage_sensor", StorageSensorBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .transform(DisplaySource.displaySource(CSDisplaySources.SENSOR))
+            .blockstate((ctx, prov) -> prov.directionalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/storage_sensor"))))
+            .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get())
+                    .requires(AllItems.BRASS_SHEET)
+                    .requires(Items.COMPARATOR)
+                    .requires(CSItems.BALL_BEARING)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Storage Sensor")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/storage_sensor")))
+            .build()
+            .register();
+
+    public static final BlockEntry<ControlDisplayBlock> CONTROL_DISPLAY = Creatisfactory.REGISTRATE
+            .block("control_display", ControlDisplayBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).noOcclusion().lightLevel(s -> 4))
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((ctx, prov) -> prov.horizontalBlock(ctx.get(),
+                    prov.models().getExistingFile(Creatisfactory.asResource("block/control_display"))))
+            .recipe((ctx, prov) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get(), 2)
+                    .requires(AllBlocks.BRASS_CASING)
+                    .requires(AllItems.ELECTRON_TUBE)
+                    .requires(Items.GLASS_PANE)
+                    .requires(Items.GLASS_PANE)
+                    .requires(CSItems.BALL_BEARING)
+                    .unlockedBy("has_ball_bearing", RegistrateRecipeProvider.has(CSItems.BALL_BEARING))
+                    .save(prov))
+            .lang("Control Display")
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), Creatisfactory.asResource("block/control_display")))
+            .build()
+            .register();
+
+    /** Bloque con eje (X, Y, Z) cuyo modelo base va a lo largo de Z. */
+    private static <T extends Block> void axisBlock(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov, String model) {
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
+            Direction.Axis axis = state.getValue(RotatedPillarBlock.AXIS);
+            return ConfiguredModel.builder()
+                    .modelFile(prov.models().getExistingFile(Creatisfactory.asResource("block/" + model)))
+                    .rotationX(axis == Direction.Axis.Y ? 90 : 0)
+                    .rotationY(axis == Direction.Axis.X ? 90 : 0)
+                    .build();
+        });
+    }
 
     public static void register() {
     }

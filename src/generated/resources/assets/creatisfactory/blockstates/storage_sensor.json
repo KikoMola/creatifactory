@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "creatisfactory:block/storage_sensor",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "creatisfactory:block/storage_sensor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "creatisfactory:block/storage_sensor",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "creatisfactory:block/storage_sensor",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "creatisfactory:block/storage_sensor"
+    },
+    "facing=west": {
+      "model": "creatisfactory:block/storage_sensor",
+      "x": 90,
+      "y": 270
+    }
+  }
+}
