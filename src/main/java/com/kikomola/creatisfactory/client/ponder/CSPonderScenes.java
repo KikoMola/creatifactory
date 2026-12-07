@@ -1,8 +1,6 @@
 package com.kikomola.creatisfactory.client.ponder;
 
-import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlock;
 import com.kikomola.creatisfactory.content.beltcounter.BeltCounterBlockEntity;
-import com.kikomola.creatisfactory.registry.CSBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -28,8 +26,7 @@ public final class CSPonderScenes {
         scene.idle(15);
 
         BlockPos counter = util.grid().at(2, 2, 2);
-        scene.world().setBlock(counter, CSBlocks.BELT_COUNTER.getDefaultState()
-                .setValue(BeltCounterBlock.HORIZONTAL_AXIS, Direction.Axis.X), false);
+        // El contador ya está en el esquema: Ponder ignora setBlock fuera de los límites que dan sus bloques
         scene.world().showSection(util.select().position(counter), Direction.DOWN);
         scene.idle(10);
 
