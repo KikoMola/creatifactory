@@ -1,6 +1,12 @@
 package com.kikomola.creatisfactory.content.beltcounter;
 
 import com.kikomola.creatisfactory.CSConfig;
+import com.kikomola.creatisfactory.content.monitor.ISensor;
+import com.kikomola.creatisfactory.content.monitor.SensorFrequencySlot;
+import com.kikomola.creatisfactory.content.monitor.SensorHistory;
+import com.kikomola.creatisfactory.content.monitor.SensorReading;
+import com.simibubi.create.content.redstone.link.LinkBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -38,7 +44,7 @@ import java.util.Map;
  * Cuenta los items que cruzan el centro del segmento de cinta que hay debajo y calcula el caudal
  * (items/min) en una ventana deslizante de 60 segundos.
  */
-public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, ISensor {
     /** Ventana deslizante: 60 s. */
     public static final int WINDOW_TICKS = 20 * 60;
     /** Tiempo mínimo para extrapolar mientras la ventana se llena, para no dar picos absurdos al empezar. */
@@ -49,6 +55,9 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
     private static final int FALLBACK_DEFAULT_MAX = 240;
 
     private ScrollValueBehaviour maxRate;
+    private LinkBehaviour link;
+    private final SensorHistory history = new SensorHistory();
+    private boolean alert;
 
     // Solo servidor
     private final ArrayDeque<Crossing> crossings = new ArrayDeque<>();
@@ -71,6 +80,12 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
                 .withCallback(value -> updateSignal());
         maxRate.setValue(defaultMaxRate());
         behaviours.add(maxRate);
+
+        // Frecuencia de sensor: dos ranuras en la parte de arriba, a los lados del panel del máximo
+        link = LinkBehaviour.transmitter(this, ValueBoxTransform.Dual.makeSlots(first -> new SensorFrequencySlot(first,
+                        state -> Direction.UP, state -> state.getValue(BeltCounterBlock.HORIZONTAL_AXIS), 5.5f, .3f)),
+                () -> alert ? 15 : 0);
+        behaviours.add(link);
     }
 
     private static int defaultMaxRate() {
@@ -92,6 +107,30 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
         scanBelt(now);
         if (now % UPDATE_INTERVAL == 0)
             recompute(now);
+        if (history.tick(now, rate))
+            updateAlert();
+    }
+
+    /** Alerta de línea parada: no pasa nada ahora, pero sí pasaba en los últimos 10 minutos. */
+    private void updateAlert() {
+        boolean newAlert = rate == 0 && history.hadActivity();
+        if (newAlert == alert)
+            return;
+        alert = newAlert;
+        link.notifySignalChange();
+        sendData();
+    }
+
+    @Override
+    public SensorReading getReading() {
+        Component label = itemRates.isEmpty()
+                ? Component.translatable("block.creatisfactory.belt_counter")
+                : Component.translatable(itemRates.getFirst().item().getDescriptionId());
+        return new SensorReading(label, SensorReading.Kind.BELT, rate, getMaxRate(), "/min", alert, history.values());
+    }
+
+    public boolean isAlert() {
+        return alert;
     }
 
     /** Detecta los items que han cruzado el centro del segmento desde el tick anterior. */
@@ -234,6 +273,9 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
             list.add(itemTag);
         }
         tag.put("Items", list);
+        tag.putBoolean("Alert", alert);
+        if (!clientPacket)
+            history.write(tag);
     }
 
     @Override
@@ -251,6 +293,9 @@ public class BeltCounterBlockEntity extends SmartBlockEntity implements IHaveGog
                     .ifPresent(item -> list.add(new ItemRate(item, itemTag.getInt("Rate"))));
         }
         itemRates = List.copyOf(list);
+        alert = tag.getBoolean("Alert");
+        if (!clientPacket)
+            history.read(tag);
     }
 
     private record Crossing(long tick, Item item, int count) {

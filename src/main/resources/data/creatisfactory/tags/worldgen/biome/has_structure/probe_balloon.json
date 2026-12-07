@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:desert",
+    "minecraft:snowy_plains",
+    "minecraft:badlands",
+    "minecraft:windswept_hills",
+    "#minecraft:is_mountain",
+    "minecraft:plains"
+  ]
+}

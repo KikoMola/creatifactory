@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "creatisfactory:item/incomplete_tempered_spring"
+  }
+}

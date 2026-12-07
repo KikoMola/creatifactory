@@ -1,0 +1,22 @@
+{
+  "type": "item",
+  "name": {
+    "translate": "creatisfactory.upgrade.engineers_stash"
+  },
+  "description": {
+    "translate": "creatisfactory.upgrade.engineers_stash.desc"
+  },
+  "icon": "create:precision_mechanism",
+  "weight": 6,
+  "requires_tier": 3,
+  "items": [
+    {
+      "id": "create:precision_mechanism",
+      "count": 8
+    },
+    {
+      "id": "create:electron_tube",
+      "count": 8
+    }
+  ]
+}

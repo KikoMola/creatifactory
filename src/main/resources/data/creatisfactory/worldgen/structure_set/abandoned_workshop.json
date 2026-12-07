@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "creatisfactory:abandoned_workshop",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731942051,
+    "spacing": 34,
+    "separation": 12
+  }
+}

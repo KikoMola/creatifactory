@@ -1,0 +1,57 @@
+{
+  "credit": "Creatisfactory - Mesa de hitos",
+  "parent": "block/block",
+  "textures": {
+    "casing": "create:block/andesite_casing",
+    "short": "create:block/andesite_casing_short",
+    "top": "creatisfactory:block/milestone_table_top",
+    "trim": "create:block/brass_block",
+    "particle": "create:block/andesite_casing"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [1, 0, 1],
+      "to": [15, 12, 15],
+      "faces": {
+        "north": {"uv": [1, 4, 15, 16], "texture": "#casing"},
+        "east": {"uv": [1, 4, 15, 16], "texture": "#casing"},
+        "south": {"uv": [1, 4, 15, 16], "texture": "#casing"},
+        "west": {"uv": [1, 4, 15, 16], "texture": "#casing"},
+        "down": {"uv": [1, 1, 15, 15], "texture": "#casing", "cullface": "down"}
+      }
+    },
+    {
+      "name": "top",
+      "from": [0, 12, 0],
+      "to": [16, 15, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 3], "texture": "#short"},
+        "east": {"uv": [0, 0, 16, 3], "texture": "#short"},
+        "south": {"uv": [0, 0, 16, 3], "texture": "#short"},
+        "west": {"uv": [0, 0, 16, 3], "texture": "#short"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#casing"}
+      }
+    },
+    {
+      "name": "intake",
+      "from": [5, 4, 0],
+      "to": [11, 9, 1],
+      "faces": {
+        "north": {"uv": [5, 5, 11, 10], "texture": "#trim"},
+        "east": {"uv": [0, 5, 1, 10], "texture": "#trim"},
+        "west": {"uv": [0, 5, 1, 10], "texture": "#trim"},
+        "up": {"uv": [5, 0, 11, 1], "texture": "#trim"},
+        "down": {"uv": [5, 0, 11, 1], "texture": "#trim"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625]},
+    "ground": {"translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+    "fixed": {"scale": [0.5, 0.5, 0.5]},
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]}
+  }
+}

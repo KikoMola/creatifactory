@@ -1,0 +1,30 @@
+{
+  "phase": 1,
+  "name": {
+    "translate": "creatisfactory.astrolabe.phase.1"
+  },
+  "description": {
+    "translate": "creatisfactory.astrolabe.phase.1.desc"
+  },
+  "requires_tier": 3,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "create:andesite_casing"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "create:brass_casing"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "create:brass_ingot"
+      },
+      "count": 128
+    }
+  ]
+}

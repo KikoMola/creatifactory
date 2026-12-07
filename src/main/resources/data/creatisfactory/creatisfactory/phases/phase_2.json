@@ -1,0 +1,30 @@
+{
+  "phase": 2,
+  "name": {
+    "translate": "creatisfactory.astrolabe.phase.2"
+  },
+  "description": {
+    "translate": "creatisfactory.astrolabe.phase.2.desc"
+  },
+  "requires_tier": 5,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "create:large_cogwheel"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:large_steel_cogwheel"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:large_brass_cogwheel"
+      },
+      "count": 128
+    }
+  ]
+}

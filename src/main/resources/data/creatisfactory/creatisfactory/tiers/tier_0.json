@@ -1,0 +1,23 @@
+{
+  "tier": 0,
+  "name": {
+    "translate": "creatisfactory.tier.0"
+  },
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "create:andesite_alloy"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "create:shaft"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": [
+    "creatisfactory:belt_counter"
+  ]
+}

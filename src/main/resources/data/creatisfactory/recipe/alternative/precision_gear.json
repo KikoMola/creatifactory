@@ -1,0 +1,26 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:alt_precision_gear",
+  "recipe": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+      {
+        "tag": "c:ingots/steel"
+      },
+      {
+        "tag": "c:ingots/steel"
+      },
+      {
+        "item": "create:cogwheel"
+      },
+      {
+        "item": "creatisfactory:ball_bearing"
+      }
+    ],
+    "result": {
+      "id": "creatisfactory:precision_gear",
+      "count": 1
+    }
+  }
+}

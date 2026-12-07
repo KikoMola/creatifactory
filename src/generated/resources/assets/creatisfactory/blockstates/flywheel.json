@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creatisfactory:block/flywheel",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "creatisfactory:block/flywheel",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "creatisfactory:block/flywheel"
+    }
+  }
+}

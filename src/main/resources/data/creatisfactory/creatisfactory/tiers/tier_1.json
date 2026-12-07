@@ -1,0 +1,26 @@
+{
+  "tier": 1,
+  "name": {
+    "translate": "creatisfactory.tier.1"
+  },
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "create:cogwheel"
+      },
+      "count": 128
+    },
+    {
+      "ingredient": {
+        "item": "create:andesite_casing"
+      },
+      "count": 32
+    }
+  ],
+  "unlocks": [
+    "creatisfactory:fluid_meter",
+    "creatisfactory:network_monitor",
+    "creatisfactory:storage_sensor",
+    "creatisfactory:cylinder_analyzer"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "phase": 3,
+  "name": {
+    "translate": "creatisfactory.astrolabe.phase.3"
+  },
+  "description": {
+    "translate": "creatisfactory.astrolabe.phase.3.desc"
+  },
+  "requires_tier": 7,
+  "deliveries": [
+    {
+      "ingredient": {
+        "item": "creatisfactory:main_lens"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:optical_glass"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:polished_lens"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "creatisfactory:punched_card"
+      },
+      "count": 64
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creatisfactory:block/network_monitor",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "creatisfactory:block/network_monitor",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "creatisfactory:block/network_monitor"
+    }
+  }
+}

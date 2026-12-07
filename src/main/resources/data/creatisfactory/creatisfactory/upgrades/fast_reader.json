@@ -1,0 +1,14 @@
+{
+  "type": "modifier",
+  "name": {
+    "translate": "creatisfactory.upgrade.fast_reader"
+  },
+  "description": {
+    "translate": "creatisfactory.upgrade.fast_reader.desc"
+  },
+  "icon": "creatisfactory:cylinder_analyzer",
+  "weight": 10,
+  "requires_tier": 0,
+  "modifier": "analyzer_speed",
+  "value": 1.5
+}

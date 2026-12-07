@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "creatisfactory:optical_glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "creatisfactory:polished_lens"
+    }
+  ]
+}

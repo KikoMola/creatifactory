@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "creatisfactory:block/router_port",
+    "south": "creatisfactory:block/router_port",
+    "east": "creatisfactory:block/router_port",
+    "west": "creatisfactory:block/router_port",
+    "up": "creatisfactory:block/proportional_splitter_top",
+    "particle": "create:block/brass_casing",
+    "down": "create:block/brass_casing"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:cogwheel"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "creatisfactory:precision_gear"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_precision_gear"
+        },
+        {
+          "tag": "c:ingots/steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_precision_gear"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_precision_gear"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_precision_gear"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_precision_gear"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_precision_gear"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creatisfactory:incomplete_precision_gear"
+  }
+}

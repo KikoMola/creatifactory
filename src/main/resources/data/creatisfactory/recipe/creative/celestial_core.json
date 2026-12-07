@@ -1,0 +1,25 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:astrolabe_complete",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+      " A ",
+      "ANA",
+      " A "
+    ],
+    "key": {
+      "A": {
+        "item": "creatisfactory:celestial_alloy"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "result": {
+      "id": "creatisfactory:celestial_core",
+      "count": 1
+    }
+  }
+}

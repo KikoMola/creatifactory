@@ -1,0 +1,28 @@
+{
+  "type": "creatisfactory:locked",
+  "upgrade": "creatisfactory:astrolabe_complete",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+      "AAA",
+      "ACA",
+      "ASA"
+    ],
+    "key": {
+      "A": {
+        "item": "creatisfactory:celestial_alloy"
+      },
+      "C": {
+        "item": "creatisfactory:celestial_core"
+      },
+      "S": {
+        "item": "create:shaft"
+      }
+    },
+    "result": {
+      "id": "create:creative_motor",
+      "count": 1
+    }
+  }
+}

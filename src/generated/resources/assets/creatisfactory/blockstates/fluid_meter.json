@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "creatisfactory:block/fluid_meter",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "creatisfactory:block/fluid_meter",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "creatisfactory:block/fluid_meter"
+    }
+  }
+}

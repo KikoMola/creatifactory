@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "creatisfactory:block/astrolabe_terminal",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "creatisfactory:block/astrolabe_terminal"
+    },
+    "facing=south": {
+      "model": "creatisfactory:block/astrolabe_terminal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "creatisfactory:block/astrolabe_terminal",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "creatisfactory:block/meteor_detector",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "creatisfactory:block/meteor_detector"
+    },
+    "facing=south": {
+      "model": "creatisfactory:block/meteor_detector",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "creatisfactory:block/meteor_detector",
+      "y": 270
+    }
+  }
+}

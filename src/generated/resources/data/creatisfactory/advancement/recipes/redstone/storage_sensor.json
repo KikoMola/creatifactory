@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ball_bearing": {
+      "conditions": {
+        "items": [
+          {
+            "items": "creatisfactory:ball_bearing"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "creatisfactory:storage_sensor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ball_bearing"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "creatisfactory:storage_sensor"
+    ]
+  }
+}
