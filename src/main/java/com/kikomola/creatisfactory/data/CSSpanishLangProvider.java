@@ -328,6 +328,14 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.ponder.priority_merger.text_2", "Lo de detrás sale siempre primero; lo de los lados solo pasa cuando detrás no hay nada esperando");
         add("creatisfactory.ponder.priority_merger.text_3", "Úsalo para gastar primero subproductos o sobrantes y completar con material nuevo solo lo que falte");
 
+        // Engranajes del Astrolabio
+        add("item.creatisfactory.incomplete_large_steel_cogwheel", "Engranaje grande de acero incompleto");
+        add("item.creatisfactory.large_steel_cogwheel", "Engranaje grande de acero");
+        add("item.creatisfactory.large_steel_cogwheel.tooltip.summary", "Un Engranaje grande forrado de _acero_. Uno de los tres engranajes del _Gran Astrolabio_ (fase 2).");
+        add("item.creatisfactory.incomplete_large_brass_cogwheel", "Engranaje grande de latón incompleto");
+        add("item.creatisfactory.large_brass_cogwheel", "Engranaje grande de latón");
+        add("item.creatisfactory.large_brass_cogwheel.tooltip.summary", "Un Engranaje grande forrado de _latón_ con eje de _oro_. Uno de los tres engranajes del _Gran Astrolabio_ (fase 2).");
+
         // @lang-end
     }
 }

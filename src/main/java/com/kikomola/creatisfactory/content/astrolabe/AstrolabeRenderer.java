@@ -1,6 +1,16 @@
 package com.kikomola.creatisfactory.content.astrolabe;
 
+import com.kikomola.creatisfactory.progress.PhaseDefinition;
+import com.kikomola.creatisfactory.progress.PhaseView;
 import com.kikomola.creatisfactory.progress.Progression;
+import com.kikomola.creatisfactory.progress.TierDefinition;
+import com.kikomola.creatisfactory.registry.CSItems;
+import com.simibubi.create.AllBlocks;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -13,7 +23,8 @@ import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
 /**
- * El Gran Astrolabio sobre su terminal. Crece con cada fase: 1 anillos armilares, 2 engranajes astronómicos,
+ * El Gran Astrolabio sobre su terminal. Crece con cada fase: 1 anillos armilares, 2 engranajes grandes de Create
+ * (madera, acero y latón, cada uno al completar su entrega),
  * 3 telescopio, 4 núcleo encendido con un haz de luz al cielo.
  */
 public class AstrolabeRenderer extends SmartBlockEntityRenderer<AstrolabeTerminalBlockEntity> {
@@ -24,6 +35,9 @@ public class AstrolabeRenderer extends SmartBlockEntityRenderer<AstrolabeTermina
     private static final int GOLD = 0xFFFFD24A;
     private static final int LENS = 0xFF7FD8EE;
     private static final float CENTER = 3.2f;
+    /** Altura de los engranajes horizontales sobre la terminal y separación para que engranen (radio con dientes ~0,94). */
+    private static final float GEAR_HEIGHT = .6f;
+    private static final float GEAR_MESH = 1.78f;
 
     public AstrolabeRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
@@ -63,25 +77,42 @@ public class AstrolabeRenderer extends SmartBlockEntityRenderer<AstrolabeTermina
         box(vc, ms.last().pose(), -core, -core, -core, core, core, core, phase >= 4 ? GOLD : STEEL);
         ms.popPose();
 
-        // Fase 2: engranajes astronómicos en la base
-        if (phase >= 2) {
+        // Fase 2: engranajes grandes de Create. Cada uno aparece al completar su entrega (o todos con la fase hecha)
+        PhaseView view = Progression.phases(be.getLevel());
+        ItemStack wood = AllBlocks.LARGE_COGWHEEL.asStack();
+        ItemStack steel = CSItems.LARGE_STEEL_COGWHEEL.asStack();
+        ItemStack brass = CSItems.LARGE_BRASS_COGWHEEL.asStack();
+        int gearLight = LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above(2));
+        float spin = t * 30;
+        if (gearBuilt(view, wood)) {
+            // Engranaje de madera ensartado en el poste, como si fuera su eje
             ms.pushPose();
-            ms.translate(-.55f, .55f, 0);
-            ms.mulPose(Axis.YP.rotationDegrees(t * 40));
-            gear(vc, ms.last().pose(), .9f, .12f, 16, BRASS);
-            ms.popPose();
-            ms.pushPose();
-            ms.translate(.98f, .55f, 0);
-            ms.mulPose(Axis.YP.rotationDegrees(-t * 40 * (.9f / .55f) + 360f / 20));
-            gear(vc, ms.last().pose(), .55f, .12f, 10, COPPER);
-            ms.popPose();
-            ms.pushPose();
-            ms.translate(0, 1.6f, -.45f);
-            ms.mulPose(Axis.XP.rotationDegrees(90));
-            ms.mulPose(Axis.YP.rotationDegrees(t * 25));
-            gear(vc, ms.last().pose(), .6f, .1f, 12, STEEL);
+            ms.translate(0, GEAR_HEIGHT, 0);
+            ms.mulPose(Axis.YP.rotationDegrees(spin));
+            renderGear(be, wood, ms, buffer, gearLight);
             ms.popPose();
         }
+        if (gearBuilt(view, brass)) {
+            // Engrana con el de madera y gira al revés
+            ms.pushPose();
+            ms.translate(GEAR_MESH, GEAR_HEIGHT, 0);
+            ms.mulPose(Axis.YP.rotationDegrees(-spin + 360f / 32));
+            renderGear(be, brass, ms, buffer, gearLight);
+            ms.popPose();
+        }
+        if (gearBuilt(view, steel)) {
+            // De pie detrás del poste
+            ms.pushPose();
+            ms.translate(0, 1.75f, -.4f);
+            ms.mulPose(Axis.XP.rotationDegrees(90));
+            ms.mulPose(Axis.YP.rotationDegrees(spin * .8f));
+            ms.scale(.85f, .85f, .85f);
+            renderGear(be, steel, ms, buffer, gearLight);
+            ms.popPose();
+        }
+
+        // Pintar modelos cambia de buffer y cierra el anterior: hay que pedirlo otra vez
+        vc = buffer.getBuffer(RenderType.textBackground());
 
         // Fase 3: telescopio que barre el cielo
         if (phase >= 3) {
@@ -104,6 +135,29 @@ public class AstrolabeRenderer extends SmartBlockEntityRenderer<AstrolabeTermina
         ms.popPose();
     }
 
+    /**
+     * Un engranaje está montado si la fase 2 ya está hecha o, mientras se construye, si su entrega está completa.
+     */
+    private static boolean gearBuilt(PhaseView view, ItemStack gear) {
+        if (view.phase() >= 2)
+            return true;
+        PhaseDefinition next = view.next();
+        if (next == null || next.phase() != 2)
+            return false;
+        for (int i = 0; i < next.deliveries().size(); i++) {
+            TierDefinition.Delivery delivery = next.deliveries().get(i);
+            if (delivery.ingredient().test(gear))
+                return view.delivered(i) >= delivery.count();
+        }
+        return false;
+    }
+
+    /** Pinta el modelo 3D del engranaje (el mismo del item) centrado en el origen. */
+    private static void renderGear(AstrolabeTerminalBlockEntity be, ItemStack gear, PoseStack ms, MultiBufferSource buffer, int light) {
+        Minecraft.getInstance().getItemRenderer().renderStatic(gear, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY,
+                ms, buffer, be.getLevel(), 0);
+    }
+
     /** Anillo plano en el plano XZ, de radio exterior {@code r}. */
     private static void ring(VertexConsumer vc, Matrix4f pose, float r, float thickness, float height, int color) {
         int n = 40;
@@ -116,31 +170,6 @@ public class AstrolabeRenderer extends SmartBlockEntityRenderer<AstrolabeTermina
             quad(vc, pose, in * c0, -h, in * s0, in * c1, -h, in * s1, in * c1, h, in * s1, in * c0, h, in * s0, inner);
             quad(vc, pose, in * c0, h, in * s0, in * c1, h, in * s1, r * c1, h, r * s1, r * c0, h, r * s0, top);
             quad(vc, pose, in * c0, -h, in * s0, in * c1, -h, in * s1, r * c1, -h, r * s1, r * c0, -h, r * s0, bottom);
-        }
-    }
-
-    /** Engranaje plano en el plano XZ con {@code teeth} dientes. */
-    private static void gear(VertexConsumer vc, Matrix4f pose, float r, float height, int teeth, int color) {
-        ring(vc, pose, r, r * .35f, height, color);
-        ring(vc, pose, r * .25f, r * .25f, height * 1.4f, shade(color, .8f));
-        float h = height / 2, depth = r * .18f, half = Mth.PI / teeth * .5f;
-        int top = shade(color, 1f), side = shade(color, .8f);
-        for (int i = 0; i < teeth; i++) {
-            float a = Mth.TWO_PI * i / teeth;
-            float c0 = Mth.cos(a - half), s0 = Mth.sin(a - half), c1 = Mth.cos(a + half), s1 = Mth.sin(a + half);
-            float ro = r + depth;
-            quad(vc, pose, r * c0, h, r * s0, r * c1, h, r * s1, ro * c1, h, ro * s1, ro * c0, h, ro * s0, top);
-            quad(vc, pose, r * c0, -h, r * s0, r * c1, -h, r * s1, ro * c1, -h, ro * s1, ro * c0, -h, ro * s0, top);
-            quad(vc, pose, ro * c0, -h, ro * s0, ro * c1, -h, ro * s1, ro * c1, h, ro * s1, ro * c0, h, ro * s0, side);
-            quad(vc, pose, r * c0, -h, r * s0, ro * c0, -h, ro * s0, ro * c0, h, ro * s0, r * c0, h, r * s0, side);
-            quad(vc, pose, r * c1, -h, r * s1, ro * c1, -h, ro * s1, ro * c1, h, ro * s1, r * c1, h, r * s1, side);
-        }
-        // Radios
-        for (int i = 0; i < 4; i++) {
-            float a = Mth.HALF_PI * i, c = Mth.cos(a), s = Mth.sin(a), w = r * .08f;
-            float px = -s * w, pz = c * w, ri = r * .25f, ro = r * .66f;
-            quad(vc, pose, ri * c + px, h * .6f, ri * s + pz, ri * c - px, h * .6f, ri * s - pz,
-                    ro * c - px, h * .6f, ro * s - pz, ro * c + px, h * .6f, ro * s + pz, shade(color, .9f));
         }
     }
 

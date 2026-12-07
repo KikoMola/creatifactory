@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/large_cogwheel",
+  "textures": {
+    "4": "creatisfactory:block/large_steel_cogwheel",
+    "particle": "creatisfactory:block/large_steel_cogwheel"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:large_cogwheel"
+  },
+  "results": [
+    {
+      "id": "creatisfactory:large_brass_cogwheel"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_large_brass_cogwheel"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_large_brass_cogwheel"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_large_brass_cogwheel"
+        },
+        {
+          "item": "create:golden_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_large_brass_cogwheel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "creatisfactory:incomplete_large_brass_cogwheel"
+        }
+      ],
+      "results": [
+        {
+          "id": "creatisfactory:incomplete_large_brass_cogwheel"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "creatisfactory:incomplete_large_brass_cogwheel"
+  }
+}

@@ -10,21 +10,21 @@
   "deliveries": [
     {
       "ingredient": {
-        "item": "creatisfactory:precision_gear"
+        "item": "create:large_cogwheel"
       },
-      "count": 64
+      "count": 128
     },
     {
       "ingredient": {
-        "item": "creatisfactory:tempered_spring"
+        "item": "creatisfactory:large_steel_cogwheel"
       },
-      "count": 32
+      "count": 128
     },
     {
       "ingredient": {
-        "item": "create:precision_mechanism"
+        "item": "creatisfactory:large_brass_cogwheel"
       },
-      "count": 32
+      "count": 128
     }
   ]
 }

@@ -103,6 +103,25 @@ public final class CSRecipeProviders {
                 .addStep(CuttingRecipe::new, rb -> rb)
                 .addStep(PressingRecipe::new, rb -> rb));
 
+        /** Engranajes del Astrolabio: el engranaje grande de Create forrado de acero o de latón y oro. */
+        GeneratedRecipe LARGE_STEEL_COGWHEEL = create("large_steel_cogwheel", b -> b
+                .require(AllBlocks.LARGE_COGWHEEL.get())
+                .transitionTo(CSItems.INCOMPLETE_LARGE_STEEL_COGWHEEL.get())
+                .addOutput(CSItems.LARGE_STEEL_COGWHEEL.get(), 1)
+                .loops(1)
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.STEEL_INGOTS))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CSItems.PRECISION_GEAR.get()))
+                .addStep(PressingRecipe::new, rb -> rb));
+
+        GeneratedRecipe LARGE_BRASS_COGWHEEL = create("large_brass_cogwheel", b -> b
+                .require(AllBlocks.LARGE_COGWHEEL.get())
+                .transitionTo(CSItems.INCOMPLETE_LARGE_BRASS_COGWHEEL.get())
+                .addOutput(CSItems.LARGE_BRASS_COGWHEEL.get(), 1)
+                .loops(1)
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(com.simibubi.create.AllItems.BRASS_SHEET.get()))
+                .addStep(DeployerApplicationRecipe::new, rb -> rb.require(com.simibubi.create.AllItems.GOLDEN_SHEET.get()))
+                .addStep(PressingRecipe::new, rb -> rb));
+
         /** La lente del telescopio: lentes pulidas montadas en un marco de latón. */
         GeneratedRecipe MAIN_LENS = create("main_lens", b -> b
                 .require(CSItems.POLISHED_LENS.get())

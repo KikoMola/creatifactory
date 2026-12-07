@@ -403,6 +403,12 @@ public final class CSLang {
         r.addRawLang("creatisfactory.merger.sent",
                 "%s items sent");
 
+        // Engranajes del Astrolabio
+        r.addRawLang("item.creatisfactory.large_steel_cogwheel.tooltip.summary",
+                "A Large Cogwheel clad in _steel_. One of the three gears of the _Great Astrolabe_ (phase 2).");
+        r.addRawLang("item.creatisfactory.large_brass_cogwheel.tooltip.summary",
+                "A Large Cogwheel clad in _brass_ with a _gold_ axle. One of the three gears of the _Great Astrolabe_ (phase 2).");
+
         // @lang-end
     }
 

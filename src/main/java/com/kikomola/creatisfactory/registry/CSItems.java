@@ -50,6 +50,37 @@ public final class CSItems {
             .lang("Precision Gear")
             .register();
 
+    /** Engranajes del Astrolabio (fase 2): el engranaje grande de Create con otros materiales. */
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_LARGE_STEEL_COGWHEEL = Creatisfactory.REGISTRATE
+            .item("incomplete_large_steel_cogwheel", SequencedAssemblyItem::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), com.simibubi.create.Create.asResource("block/large_cogwheel")))
+            .lang("Incomplete Large Steel Cogwheel")
+            .register();
+
+    public static final ItemEntry<Item> LARGE_STEEL_COGWHEEL = Creatisfactory.REGISTRATE
+            .item("large_steel_cogwheel", Item::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), com.simibubi.create.Create.asResource("block/large_cogwheel"))
+                    .texture("4", Creatisfactory.asResource("block/large_steel_cogwheel"))
+                    .texture("particle", Creatisfactory.asResource("block/large_steel_cogwheel")))
+            .lang("Large Steel Cogwheel")
+            .register();
+
+    public static final ItemEntry<SequencedAssemblyItem> INCOMPLETE_LARGE_BRASS_COGWHEEL = Creatisfactory.REGISTRATE
+            .item("incomplete_large_brass_cogwheel", SequencedAssemblyItem::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), com.simibubi.create.Create.asResource("block/large_cogwheel")))
+            .lang("Incomplete Large Brass Cogwheel")
+            .register();
+
+    public static final ItemEntry<Item> LARGE_BRASS_COGWHEEL = Creatisfactory.REGISTRATE
+            .item("large_brass_cogwheel", Item::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), com.simibubi.create.Create.asResource("block/large_cogwheel"))
+                    .texture("4", Creatisfactory.asResource("block/large_brass_cogwheel"))
+                    .texture("0", Creatisfactory.asResource("block/gold_cogwheel_axis"))
+                    .texture("3", Creatisfactory.asResource("block/gold_axis_top"))
+                    .texture("particle", Creatisfactory.asResource("block/large_brass_cogwheel")))
+            .lang("Large Brass Cogwheel")
+            .register();
+
     /** Se encuentra en estructuras; el Analizador de cilindros lo convierte en una mejora a elegir. */
     public static final ItemEntry<Item> MEMORY_CYLINDER = Creatisfactory.REGISTRATE
             .item("memory_cylinder", Item::new)

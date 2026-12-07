@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/large_cogwheel",
+  "textures": {
+    "0": "creatisfactory:block/gold_cogwheel_axis",
+    "3": "creatisfactory:block/gold_axis_top",
+    "4": "creatisfactory:block/large_brass_cogwheel",
+    "particle": "creatisfactory:block/large_brass_cogwheel"
+  }
+}

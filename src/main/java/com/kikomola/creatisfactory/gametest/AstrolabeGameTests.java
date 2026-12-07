@@ -71,6 +71,20 @@ public class AstrolabeGameTests {
         });
     }
 
+    /** La fase 2 pide 128 de cada engranaje grande: madera (Create), acero y latón. */
+    @GameTest(template = CSGameTests.FLOOR)
+    public static void phaseTwoAsksForTheThreeCogwheels(GameTestHelper helper) {
+        PhaseDefinition two = com.kikomola.creatisfactory.progress.PhaseManager.phases().stream()
+                .filter(p -> p.phase() == 2).findFirst().orElseThrow();
+        List<ItemStack> gears = List.of(AllBlocks.LARGE_COGWHEEL.asStack(), CSItems.LARGE_STEEL_COGWHEEL.asStack(),
+                CSItems.LARGE_BRASS_COGWHEEL.asStack());
+        helper.assertTrue(two.deliveries().size() == 3, "Entregas de la fase 2: " + two.deliveries().size());
+        for (ItemStack gear : gears)
+            helper.assertTrue(two.deliveries().stream().anyMatch(d -> d.ingredient().test(gear) && d.count() == 128),
+                    "La fase 2 no pide 128 de " + gear.getHoverName().getString());
+        helper.succeed();
+    }
+
     @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 300)
     public static void cardPunchMakesCards(GameTestHelper helper) {
         BlockPos motor = new BlockPos(2, 2, 2);
@@ -96,7 +110,8 @@ public class AstrolabeGameTests {
     @GameTest(template = CSGameTests.FLOOR)
     public static void opticsRecipesExist(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
-        for (String id : List.of("mixing/optical_glass", "sandpaper_polishing/polished_lens", "sequenced_assembly/main_lens",
+        for (String id : List.of("sequenced_assembly/large_steel_cogwheel", "sequenced_assembly/large_brass_cogwheel",
+                "mixing/optical_glass", "sandpaper_polishing/polished_lens", "sequenced_assembly/main_lens",
                 "mixing/steel_ingot", "sequenced_assembly/tempered_spring", "sequenced_assembly/precision_gear"))
             helper.assertTrue(recipes.byKey(Creatisfactory.asResource(id)).isPresent(), "Falta la receta " + id);
         helper.succeed();
