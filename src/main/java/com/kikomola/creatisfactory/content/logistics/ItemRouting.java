@@ -22,6 +22,19 @@ public final class ItemRouting {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, target, dir.getOpposite()) != null;
     }
 
+    /**
+     * Cuántos ticks puede tardar normalmente esa salida en volver a aceptar tras recibir un item. Una cinta deja
+     * 1 bloque entre items y avanza RPM/480 bloques por tick: a 16 RPM son 30 ticks.
+     */
+    public static int busyTicks(Level level, BlockPos from, Direction dir) {
+        if (level.getBlockEntity(from.relative(dir)) instanceof com.simibubi.create.content.kinetics.belt.BeltBlockEntity belt) {
+            float speed = Math.abs(belt.getBeltMovementSpeed());
+            if (speed > 0)
+                return (int) Math.ceil(1 / speed);
+        }
+        return 0;
+    }
+
     /** Intenta meter {@code stack} en el bloque de al lado. Devuelve lo que no cabe. */
     public static ItemStack insert(Level level, BlockPos from, Direction dir, ItemStack stack, boolean simulate) {
         if (stack.isEmpty())

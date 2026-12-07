@@ -85,10 +85,10 @@ public class LogisticsGameTests {
     }
 
     /**
-     * Con la salida derecha llena, el divisor la espera un segundo (podría ser una cinta ocupada un momento) y
+     * Con la salida derecha llena, el divisor la espera 10 segundos (podría ser una máquina procesando) y
      * después la da por atascada: todo sigue por las otras dos en 1:2.
      */
-    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 300)
+    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 600)
     public static void splitterWaitsThenSkipsJammedOutput(GameTestHelper helper) {
         splitter(helper, 1, 2, 3, true);
         helper.runAfterDelay(1, () -> {
@@ -109,50 +109,71 @@ public class LogisticsGameTests {
         });
     }
 
+    private static final BlockPos RIG_SPLITTER = new BlockPos(1, 2, 2), RIG_LEFT = RIG_SPLITTER.north(),
+            RIG_RIGHT = RIG_SPLITTER.south(), RIG_BELT_START = new BlockPos(2, 2, 2), RIG_BELT_END = new BlockPos(5, 2, 2),
+            RIG_SECOND = new BlockPos(6, 2, 2), RIG_END_CHEST = new BlockPos(7, 2, 2);
+
     /**
-     * Salida frontal a una cinta real (que está "ocupada" un momento entre item e item) que acaba en otro divisor
-     * con un cofre: con pesos 1:1:1 llegan 10/10/10 de 30.
+     * Divisor con cofres a izquierda y derecha y, al frente, una cinta real (a {@code rpm}) que acaba en otro divisor
+     * con un cofre. Mete {@code count} items de golpe tras ajustar los pesos.
      */
-    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 600)
-    public static void splitterKeepsRatioOntoBelt(GameTestHelper helper) {
-        BlockPos first = new BlockPos(1, 2, 2), beltStart = new BlockPos(2, 2, 2), beltEnd = new BlockPos(5, 2, 2);
-        BlockPos second = new BlockPos(6, 2, 2), endChest = new BlockPos(7, 2, 2);
-        BlockPos left = first.north(), right = first.south();
-        helper.setBlock(first, CSBlocks.PROPORTIONAL_SPLITTER.getDefaultState().setValue(RouterBlock.FACING, Direction.EAST));
-        helper.setBlock(left, Blocks.CHEST);
-        helper.setBlock(right, Blocks.CHEST);
-        helper.setBlock(second, CSBlocks.PROPORTIONAL_SPLITTER.getDefaultState().setValue(RouterBlock.FACING, Direction.EAST));
-        helper.setBlock(endChest, Blocks.CHEST);
-        for (BlockPos p : new BlockPos[]{beltStart, beltEnd})
+    private static void beltRig(GameTestHelper helper, int rpm, int left, int front, int right, ItemStack input) {
+        helper.setBlock(RIG_SPLITTER, CSBlocks.PROPORTIONAL_SPLITTER.getDefaultState().setValue(RouterBlock.FACING, Direction.EAST));
+        helper.setBlock(RIG_LEFT, Blocks.CHEST);
+        helper.setBlock(RIG_RIGHT, Blocks.CHEST);
+        helper.setBlock(RIG_SECOND, CSBlocks.PROPORTIONAL_SPLITTER.getDefaultState().setValue(RouterBlock.FACING, Direction.EAST));
+        helper.setBlock(RIG_END_CHEST, Blocks.CHEST);
+        for (BlockPos p : new BlockPos[]{RIG_BELT_START, RIG_BELT_END})
             helper.setBlock(p, com.simibubi.create.AllBlocks.SHAFT.getDefaultState()
                     .setValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS, Direction.Axis.Z));
         com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem.createBelts(helper.getLevel(),
-                helper.absolutePos(beltStart), helper.absolutePos(beltEnd));
-        BlockPos motor = beltEnd.north();
+                helper.absolutePos(RIG_BELT_START), helper.absolutePos(RIG_BELT_END));
+        BlockPos motor = RIG_BELT_END.north();
         helper.setBlock(motor, com.simibubi.create.AllBlocks.CREATIVE_MOTOR.getDefaultState()
                 .setValue(com.simibubi.create.content.kinetics.motor.CreativeMotorBlock.FACING, Direction.SOUTH));
         helper.runAfterDelay(2, () -> {
             com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity m = helper.getBlockEntity(motor);
-            m.generatedSpeed.setValue(-64);
-            ProportionalSplitterBlockEntity a = helper.getBlockEntity(first);
-            for (int i = 0; i < 3; i++)
-                a.setWeight(i, 1);
-            ProportionalSplitterBlockEntity b = helper.getBlockEntity(second);
+            m.generatedSpeed.setValue(-rpm);
+            ProportionalSplitterBlockEntity a = helper.getBlockEntity(RIG_SPLITTER);
+            a.setWeight(ProportionalSplitterBlockEntity.LEFT, left);
+            a.setWeight(ProportionalSplitterBlockEntity.FRONT, front);
+            a.setWeight(ProportionalSplitterBlockEntity.RIGHT, right);
+            ProportionalSplitterBlockEntity b = helper.getBlockEntity(RIG_SECOND);
             b.setWeight(ProportionalSplitterBlockEntity.LEFT, 0);
             b.setWeight(ProportionalSplitterBlockEntity.RIGHT, 0);
         });
         helper.runAfterDelay(10, () -> {
-            com.simibubi.create.content.kinetics.belt.BeltBlockEntity belt = helper.getBlockEntity(beltStart);
+            com.simibubi.create.content.kinetics.belt.BeltBlockEntity belt = helper.getBlockEntity(RIG_BELT_START);
             helper.assertTrue(belt.getMovementFacing() == Direction.EAST && belt.getSpeed() != 0,
                     "La cinta va hacia " + belt.getMovementFacing() + " a " + belt.getSpeed());
-            handler(helper, first, Direction.WEST).insertItem(0, new ItemStack(Items.IRON_INGOT, 30), false);
+            handler(helper, RIG_SPLITTER, Direction.WEST).insertItem(0, input, false);
         });
+    }
+
+    private static void expectRig(GameTestHelper helper, Item item, int left, int front, int right) {
         helper.succeedWhen(() -> {
-            int l = count(helper, left, Items.IRON_INGOT), r = count(helper, right, Items.IRON_INGOT);
-            int f = count(helper, endChest, Items.IRON_INGOT);
-            helper.assertTrue(l + r + f == 30, "Han llegado " + (l + r + f));
-            helper.assertTrue(l == 10 && f == 10 && r == 10, "Reparto " + l + "/" + f + "/" + r + ", esperado 10/10/10");
+            int l = count(helper, RIG_LEFT, item), r = count(helper, RIG_RIGHT, item), f = count(helper, RIG_END_CHEST, item);
+            helper.assertTrue(l + r + f == left + front + right, "Han llegado " + (l + r + f));
+            helper.assertTrue(l == left && f == front && r == right,
+                    "Reparto " + l + "/" + f + "/" + r + ", esperado " + left + "/" + front + "/" + right);
         });
+    }
+
+    /** Cinta rápida al frente (64 RPM): con 1:1:1 llegan 10/10/10 de 30. */
+    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 600)
+    public static void splitterKeepsRatioOntoBelt(GameTestHelper helper) {
+        beltRig(helper, 64, 1, 1, 1, new ItemStack(Items.IRON_INGOT, 30));
+        expectRig(helper, Items.IRON_INGOT, 10, 10, 10);
+    }
+
+    /**
+     * El caso de la partida: 0/7/1 con la cinta del frente a 16 RPM y 8 items de golpe. La cinta tarda 30 ticks en
+     * dejar hueco tras cada item; eso no es un atasco y tienen que salir 7 al frente y 1 a la derecha.
+     */
+    @GameTest(template = CSGameTests.FLOOR, timeoutTicks = 900)
+    public static void splitterKeepsRatioOntoSlowBelt(GameTestHelper helper) {
+        beltRig(helper, 16, 0, 7, 1, new ItemStack(Items.DIRT, 8));
+        expectRig(helper, Items.DIRT, 0, 7, 1);
     }
 
     /** Las cintas solo pueden meter items por detrás del divisor. */

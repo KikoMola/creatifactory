@@ -33,10 +33,11 @@ public class ProportionalSplitterBlockEntity extends RouterBlockEntity {
     public static final int LEFT = 0, FRONT = 1, RIGHT = 2;
     public static final int MAX_WEIGHT = 16;
     /**
-     * Ticks que una salida puede estar sin aceptar antes de darla por atascada. Una cinta está "ocupada" un momento
-     * entre item e item: eso no debe desviar el reparto, así que hasta entonces el divisor la espera.
+     * Ticks que una salida puede pasar sin aceptar nada antes de darla por atascada y saltarla. Una cinta lenta o
+     * una máquina procesando tardan en aceptar el siguiente item: eso no es un atasco y no debe desviar el reparto.
+     * En cintas el margen crece con lo lentas que sean (ver {@link #jamTicks}).
      */
-    public static final int JAM_TICKS = 20;
+    public static final int JAM_TICKS = 200;
     private static final String[] NAMES = {"left", "front", "right"};
 
     private final ItemStack[] buffer = {ItemStack.EMPTY};
@@ -108,7 +109,7 @@ public class ProportionalSplitterBlockEntity extends RouterBlockEntity {
             boolean[] eligible = new boolean[3];
             for (int i = 0; i < 3; i++) {
                 eligible[i] = getWeight(i) > 0 && !blocked[i] && ItemRouting.hasTarget(level, worldPosition, output(i))
-                        && (stuck[i] < JAM_TICKS || canAccept(i));
+                        && (stuck[i] < jamTicks(i) || canAccept(i));
                 if (eligible[i])
                     total += getWeight(i);
             }
@@ -139,7 +140,7 @@ public class ProportionalSplitterBlockEntity extends RouterBlockEntity {
                 continue;
             }
             undo(eligible, best, total);
-            if (++stuck[best] < JAM_TICKS)
+            if (++stuck[best] < jamTicks(best))
                 break; // Pausa normal (cinta ocupada): se espera a esta salida
             blocked[best] = true; // Atascada de verdad: el resto sigue con su proporción
         }
@@ -147,6 +148,10 @@ public class ProportionalSplitterBlockEntity extends RouterBlockEntity {
             credit[i] = Math.max(-3 * MAX_WEIGHT, Math.min(3 * MAX_WEIGHT, credit[i]));
         if (changed)
             setChanged();
+    }
+
+    private int jamTicks(int index) {
+        return Math.max(JAM_TICKS, 3 * ItemRouting.busyTicks(level, worldPosition, output(index)));
     }
 
     private boolean canAccept(int index) {

@@ -31,7 +31,7 @@ Sensors are linked to displays with two-item frequencies, like Redstone Links.
 
 ### Belt logistics
 
-- **Proportional Splitter**: takes items from the back and splits them between left, front and right in an exact ratio, set with three weights on top (1:2:3 sends exactly 1, 2 and 3 of every 6). It waits for an output that is only briefly busy, like a belt between items; an output that stays jammed for a second is skipped and the others keep their ratio.
+- **Proportional Splitter**: takes items from the back and splits them between left, front and right in an exact ratio, set with three weights on top (1:2:3 sends exactly 1, 2 and 3 of every 6). It waits for an output that is busy, like a slow belt between items or a machine still processing; an output that stays jammed for 10 seconds is skipped and the others keep their ratio.
 - **Priority Merger**: joins the back and both sides into one output. The back always goes first; the sides fill whatever room is left.
 
 ### Mechanical energy
