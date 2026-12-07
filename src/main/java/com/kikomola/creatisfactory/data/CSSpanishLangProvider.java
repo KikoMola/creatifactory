@@ -250,6 +250,54 @@ public class CSSpanishLangProvider extends LanguageProvider {
         add("creatisfactory.credits.12", "");
         add("creatisfactory.credits.13", "Gracias por jugar.");
 
+        // Ponder (hito 8)
+        add("creatisfactory.ponder.astrolabe_terminal.header", "El Gran Astrolabio");
+        add("creatisfactory.ponder.astrolabe_terminal.text_1", "Algunos tiers esperan a una fase del Gran Astrolabio. Entrega cada fase en la Terminal del Astrolabio");
+        add("creatisfactory.ponder.astrolabe_terminal.text_2", "Acepta items a mano, por cinta, embudo o paquetes de Create; clic derecho para ver lo que falta");
+        add("creatisfactory.ponder.astrolabe_terminal.text_3", "Cada fase hace crecer el Astrolabio sobre ella: anillos, engranajes, un telescopio y por último el núcleo encendido");
+        add("creatisfactory.ponder.card_punch.header", "Perforar tarjetas");
+        add("creatisfactory.ponder.card_punch.text_1", "La Perforadora de tarjetas convierte papel en Tarjetas perforadas con giro desde abajo");
+        add("creatisfactory.ponder.card_punch.text_2", "Aliméntala a mano, por cinta o embudo, y saca las tarjetas con un embudo o a mano");
+        add("creatisfactory.ponder.centrifugal_governor.header", "Acelerar con un Regulador");
+        add("creatisfactory.ponder.centrifugal_governor.text_1", "El Regulador centrífugo duplica la velocidad en el lado opuesto a la fuente");
+        add("creatisfactory.ponder.centrifugal_governor.text_2", "Las máquinas tras él van el doble de rápido, pero gastan el doble de estrés, más el del propio regulador");
+        add("creatisfactory.ponder.control_display.header", "Montar una Pantalla de control");
+        add("creatisfactory.ponder.control_display.text_1", "Los paneles de Pantalla de control mirando al mismo lado se unen en una pantalla grande");
+        add("creatisfactory.ponder.control_display.text_2", "Dale una frecuencia a cada panel: la pantalla lista todos sus sensores, con 10 minutos de historial");
+        add("creatisfactory.ponder.control_display.text_3", "Cualquier sensor en alerta se pone en rojo y hace que la pantalla emita redstone");
+        add("creatisfactory.ponder.cylinder_analyzer.header", "Analizar cilindros de memoria");
+        add("creatisfactory.ponder.cylinder_analyzer.text_1", "Los Cilindros de memoria aparecen en talleres abandonados y globos sonda caídos");
+        add("creatisfactory.ponder.cylinder_analyzer.text_2", "Mete uno en un Analizador de cilindros con giro desde abajo; sin giro se detiene");
+        add("creatisfactory.ponder.cylinder_analyzer.text_3", "Al terminar, haz clic derecho y elige una de tres mejoras para todo el mundo");
+        add("creatisfactory.ponder.fluid_meter.header", "Medir el caudal de fluidos");
+        add("creatisfactory.ponder.fluid_meter.text_1", "El Medidor de fluidos es un tramo de tubería recto que mide cuánto fluido pasa por minuto");
+        add("creatisfactory.ponder.fluid_meter.text_2", "La lectura se ve en ambos lados y, con una frecuencia, llega a Pantallas de control y Tabletas de ingeniero");
+        add("creatisfactory.ponder.fluid_meter.text_3", "Si el caudal se corta después de haber circulado, da una alerta");
+        add("creatisfactory.ponder.flywheel.header", "Guardar energía en un Volante");
+        add("creatisfactory.ponder.flywheel.text_1", "El Volante de inercia se carga con el estrés sobrante mientras la red lo tiene");
+        add("creatisfactory.ponder.flywheel.text_2", "Si la fuente se para o la red se sobrecarga, pasa a ser un generador a la última velocidad que vio");
+        add("creatisfactory.ponder.flywheel.text_3", "Una señal de redstone le impide cargar o descargar");
+        add("creatisfactory.ponder.meteor_detector.header", "Seguir meteoritos");
+        add("creatisfactory.ponder.meteor_detector.text_1", "En cuanto el Astrolabio tiene telescopio, empiezan a caer meteoritos cerca de los jugadores");
+        add("creatisfactory.ponder.meteor_detector.text_2", "El Detector de meteoritos muestra la cuenta atrás y la distancia, y emite redstone mientras uno se acerca");
+        add("creatisfactory.ponder.meteor_detector.text_3", "Clic derecho para ver el punto exacto. Pica los fragmentos del cráter para sacar Hierro meteórico");
+        add("creatisfactory.ponder.network_monitor.header", "Vigilar una red cinética");
+        add("creatisfactory.ponder.network_monitor.text_1", "Colocado en un eje, el Monitor de red lee toda la red cinética a la que pertenece");
+        add("creatisfactory.ponder.network_monitor.text_2", "Con gafas se ve la capacidad, el uso, la energía guardada y los cinco mayores consumidores");
+        add("creatisfactory.ponder.network_monitor.text_3", "Cuando la red se sobrecarga, da una alerta en su frecuencia");
+        add("creatisfactory.ponder.priority_clutch.header", "Dar prioridad a ramas");
+        add("creatisfactory.ponder.priority_clutch.text_1", "El Embrague de prioridad vigila la red del lado por el que llega la energía");
+        add("creatisfactory.ponder.priority_clutch.text_2", "Si sigue sobrecargada durante un segundo, el embrague corta el otro lado");
+        add("creatisfactory.ponder.priority_clutch.text_3", "Se vuelve a conectar solo cuando sobra estrés suficiente para esa rama");
+        add("creatisfactory.ponder.spring_battery.header", "Apilar Baterías de muelle");
+        add("creatisfactory.ponder.spring_battery.text_1", "Las Baterías de muelle se apilan hasta 8 de alto y funcionan como una batería grande y lenta");
+        add("creatisfactory.ponder.spring_battery.text_2", "La aguja de cada lado muestra la carga de toda la columna");
+        add("creatisfactory.ponder.spring_battery.text_3", "Perfectas para que las redes de molinos sigan funcionando cuando para el viento");
+        add("creatisfactory.ponder.storage_sensor.header", "Leer almacenes");
+        add("creatisfactory.ponder.storage_sensor.text_1", "Pon un Sensor de almacén en un cofre, bóveda, depósito o Stock Keeper");
+        add("creatisfactory.ponder.storage_sensor.text_2", "La ranura de filtro cuenta un solo item; el panel de valores fija el umbral de alerta en porcentaje");
+        add("creatisfactory.ponder.storage_sensor.text_3", "Por debajo del umbral, o al llenarse, emite redstone y da una alerta");
+
         // @lang-end
     }
 }

@@ -362,6 +362,9 @@ public final class CSLang {
         r.addRawLang("creatisfactory.credits.13",
                 "Thank you for playing.");
 
+        // Ponder (hito 8)
+
+
         // @lang-end
     }
 
